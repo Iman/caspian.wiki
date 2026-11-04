@@ -44,6 +44,8 @@ happens in the panel."
 [`uninstall.sh`](https://github.com/Iman/caspian/blob/main/uninstall.sh) removes the units, the binary and the directories, and replays
 the network journal so the box is left as it was found. Read [defect D5](https://github.com/Iman/caspian/wiki/Troubleshooting) before you rely on it.
 
+Tunnel test fixtures retry listener startup on a fresh loopback port when the selected port is already in use, with at most five attempts. Other startup errors fail immediately. [The regression tests](https://github.com/Iman/caspian/blob/main/test/tunnel/ports_test.go) check client and server collisions, traffic after recovery, retry limits, unrelated errors, and Windows bind-error recognition. Run them with `go test -count=1 -race ./test/tunnel`.
+
 ## The rules this project holds itself to
 
 These are not aspirations. Each one has a mechanism, and the mechanism is named.
