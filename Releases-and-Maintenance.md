@@ -12,9 +12,13 @@
 
 Use the installation guide for download verification, updates, and available removal procedures. Packaging and release automation remain in the repository.
 
-The v0.2.14 maintenance update adds bounded retries for tunnel test port collisions, regression coverage, and CI actions that run on Node.js 24. See [pull request #12](https://github.com/Iman/caspian/pull/12).
+Version v0.2.14 limits retries for tunnel test port collisions to five attempts. It adds regression tests and updates the main CI actions to Node.js 24. [Pull request #12](https://github.com/Iman/caspian/pull/12) contains these changes.
 
-For each version tag, the release workflow runs the build gate, builds the Linux binaries and Windows/macOS installers, and saves them with `SHA256SUMS` in an Actions artifact named `release-<tag>`. The maintainer downloads that bundle, verifies the checksums and version, and uploads all files to a draft release under their own GitHub account before publishing it. Published releases are immutable. Tags with a suffix, such as `v1.2.3-rc.1`, must be published as prereleases and must not replace the latest stable release.
+Each version tag starts the release workflow. The workflow runs the build gate, then builds Linux binaries and Windows and macOS installers. It saves these files and `SHA256SUMS` in an Actions artifact named `release-<tag>`.
+
+The maintainer downloads the artifact and verifies its checksums and version. The maintainer uses their GitHub account to upload all files to a draft release, then publishes it. GitHub locks the tag and asset files after publication.
+
+Tags with a suffix, such as `v1.2.3-rc.1`, require a prerelease. A prerelease must not replace the latest stable release.
 
 
 
