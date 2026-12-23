@@ -32,13 +32,7 @@ AGPL-3.0-or-later، مع ثلاثة شروط إضافية بموجب القسم 
 غرض بما في ذلك غرض تجاري. ما لا يجوز لك فعله هو جمع الأموال في
 اسم المؤلفين.
 
-AGPL بدلاً من GPL، لأن هذا البرنامج يعمل عادةً كـ
-الخدمة التي يتصل بها الآخرون، والقسم 13 يسد الفجوة في GPL العادي
-أوراق. ليس ترخيصًا متساهلاً، لأن الثنائي يرتبط بشكل ثابت
-رمز GPL-3.0-or-later: `github.com/sagernet/sing` و
-`github.com/sagernet/sing-shadowsocks`، تم الوصول إليهما عبر نواة الأشعة السينية. لذلك
-يجب أن يكون العمل المشترك وفق شروط عائلة GPL، ولا ينطبق ذلك على MIT أو Apache-2.0.
-متاح لذلك.
+اختيرت AGPL لا GPL لأن هذا البرنامج يُشغَّل عادةً خدمةً يتصل بها آخرون، والقسم 13 يسد الثغرة التي تتركها GPL العادية. ولا يمكن استخدام ترخيص متساهل لأن الملف التنفيذي يربط ربطًا ثابتًا شيفرة GPL-3.0-or-later: `github.com/enfein/mieru`, `github.com/metacubex/mihomo`, `github.com/sagernet/sing` و`github.com/sagernet/sing-quic` و`github.com/anytls/sing-anytls`. لذلك يجب أن يكون العمل المدمج بشروط عائلة GPL، ولا تتاح له MIT أو Apache-2.0. الطرق والصيغ الجديدة موجودة في الفرع main وليست في v0.2.14، وستأتي مع الإصدار القادم.
 
 <a id="built-on"></a>
 ## بنيت على
@@ -54,12 +48,19 @@ xray-core، ومحلل ارتباط المشاركة هو XTLS. ولا يؤيد 
 | [REALITY](https://github.com/xtls/reality) | MPL-2.0 | نقل التمويه TLS |
 | [uTLS](https://github.com/refraction-networking/utls) | BSD-3-Clause | تقليد بصمة TLS |
 | [quic-go](https://github.com/apernet/quic-go) | MIT | يتم تشغيل مكدس QUIC Hysteria2 |
-| [gVisor](https://github.com/google/gvisor) | Apache-2.0 | تقوم شبكة مساحة المستخدمين بتكديس استخدامات TUN الواردة |
-| [sing](https://github.com/sagernet/sing) و[sing-shadowsocks](https://github.com/sagernet/sing-shadowsocks) | GPL-3.0-or-later | Shadowsocks 2022، وسبب ترك هذا المشروع |
+| [sing](https://github.com/sagernet/sing), [sing-quic](https://github.com/sagernet/sing-quic), [sing-anytls](https://github.com/anytls/sing-anytls) | GPL-3.0-or-later | TUIC v5 وAnyTLS، وسبب كون هذا المشروع copyleft |
+| [amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go) | MIT | AmneziaWG |
+| [quic-go (sagernet)](https://github.com/SagerNet/quic-go) | MIT | مكدس QUIC الذي يعمل عليه TUIC |
+| [mieru](https://github.com/enfein/mieru) | GPL-3.0-or-later | Mieru |
+| [mihomo](https://github.com/MetaCubeX/mihomo) | GPL-3.0 | ShadowsocksR |
+| [sing-shadowtls](https://github.com/sagernet/sing-shadowtls), [sing-shadowsocks](https://github.com/sagernet/sing-shadowsocks) | GPL-3.0-or-later | ShadowTLS |
+| [vaydns](https://github.com/net2share/vaydns) | CC0-1.0 | DNS (dnstt, VayDNS) |
+| [kcp-go](https://github.com/xtaci/kcp-go), [smux](https://github.com/xtaci/smux) | MIT | DNS (dnstt, VayDNS) |
+| [juicity](https://github.com/juicity/juicity) v0.5.0, Copyright (c) 2023 juicity | AGPL-3.0 | Juicity |
+| [daeuniverse/outbound](https://github.com/daeuniverse/outbound) c607702d1c85, Copyright (c) 2022-2024 daeuniverse Organization | AGPL-3.0 | Juicity |
 | [netlink](https://github.com/vishvananda/netlink) | Apache-2.0 | الواجهات والعناوين والطرق |
 | [miekg/dns](https://github.com/miekg/dns) | BSD-3-Clause | التعامل مع رسائل DNS |
 | [gorilla/websocket](https://github.com/gorilla/websocket) | BSD-2-Clause | النقل WebSocket |
-| [CIRCL](https://github.com/cloudflare/circl) | BSD-3-Clause | تبادل المفاتيح بعد الكم |
 | [Wintun](https://www.wintun.net/) | ترخيص Wintun للثنائيات المُصممة مسبقًا | برنامج تشغيل النفق `wintun.dll` الموقع على نظام التشغيل Windows |
 | [وقت تشغيل .NET ونماذج Windows](https://github.com/dotnet/runtime) | MIT | مساعد Windows المستقل ووقت تشغيل تطبيق الدرج |
 | `System.ServiceProcess.ServiceController` | MIT | التحكم في خدمة Windows من `CaspianControl.exe` |
@@ -115,4 +116,4 @@ xray-core، ومحلل ارتباط المشاركة هو XTLS. ولا يؤيد 
 </div>
 
 
-<!-- English-source-sha256: 6a5d08d8e259a405c11fa59447c1c3afa36a008c8eef3b0eac748f3d5ea7afac -->
+<!-- English-source-sha256: 7db296f4ff6601bb0bece24d76b6d00102ee5b984048325e16267d9860c056a5 -->

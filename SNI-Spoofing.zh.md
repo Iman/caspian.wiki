@@ -74,6 +74,8 @@ SOCKS 可以协商此 TCP 转发器无法覆盖的单独 UDP 端点。
 如果确认失败，则关闭连接而不转发真实流。
 它不会退回到普通连接。
 
+它同样不适用于 WireGuard、AmneziaWG、TUIC 和 AnyTLS，Caspian 会拒绝这种组合。 新的方式和格式位于 main 分支，v0.2.14 中没有，将随下一个版本发布。 它也不适用于 NaiveProxy、ShadowTLS、Mieru、Juicity、Hysteria 1、ShadowsocksR、Tor 和 DNS 隧道。
+
 Windows x64 上的假 SNI 需要本地安装程序版本中包含的 WinDivert 文件。
 Windows ARM64无法使用假SNI；仅分割模式不使用数据包后端。
 Linux 上的假 SNI 需要数据包套接字权限； macOS 需要通过以太网接口访问 BPF 设备。
@@ -136,4 +138,4 @@ Caspian指南：[设置和支持的协议](https://github.com/Iman/caspian/blob/
 [验证结果和剩余硬件测试](https://github.com/Iman/caspian/blob/main/docs/SNI-VALIDATION.md)。
 
 
-<!-- English-source-sha256: 8ddde3d5a9a5e63e4f3b78c8f24e55d50cdf6eb394d2eb1837a83d528df7e41c -->
+<!-- English-source-sha256: fca9aba7df85ecd9321eeb8d311cba02cae8536bed19d543bbcdba811aa554de -->

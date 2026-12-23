@@ -30,13 +30,7 @@ Caspianский проект в любом пользовательском ин
 цели, в том числе коммерческой. Чего вы не можете делать, так это собирать деньги в
 имя авторов.
 
-AGPL, а не GPL, поскольку эта программа обычно работает как
-сервис, к которому подключаются другие люди, и раздел 13 закрывает пробел в простой GPL
-листья. Не разрешающая лицензия, поскольку двоичный файл статически связывается
-Код GPL-3.0-or-later: `github.com/sagernet/sing` и
-`github.com/sagernet/sing-shadowsocks`, оба получены через xray-core. Итак,
-совместная работа должна осуществляться на условиях семейства GPL, а MIT или Apache-2.0 не являются
-доступен для этого.
+Выбрана AGPL, а не GPL, потому что эту программу обычно запускают как службу, к которой подключаются другие люди, и раздел 13 закрывает пробел, который оставляет обычная GPL. Разрешительная лицензия невозможна, потому что исполняемый файл статически связывает код GPL-3.0-or-later: `github.com/enfein/mieru`, `github.com/metacubex/mihomo`, `github.com/sagernet/sing`, `github.com/sagernet/sing-quic` и `github.com/anytls/sing-anytls`. Поэтому объединённое произведение должно распространяться на условиях семейства GPL, а MIT или Apache-2.0 для него недоступны. Новые методы и форматы есть в ветке main, их нет в v0.2.14, они выйдут в следующем релизе.
 
 <a id="built-on"></a>
 ## Построен на
@@ -52,12 +46,19 @@ xray-core, а анализатор общих ссылок — XTLS. Ни оди
 | [REALITY](https://github.com/xtls/reality) | MPL-2.0 | Камуфляжный транспорт TLS |
 | [uTLS](https://github.com/refraction-networking/utls) | BSD-3-Clause | Имитация отпечатков пальцев TLS |
 | [quic-go](https://github.com/apernet/quic-go) | MIT | Стек QUIC Hysteria2 работает на |
-| [gVisor](https://github.com/google/gvisor) | Apache-2.0 | Сетевой стек пользовательского пространства, который использует входящий трафик TUN. |
-| [sing](https://github.com/sagernet/sing) и [sing-shadowsocks](https://github.com/sagernet/sing-shadowsocks) | GPL-3.0-or-later | Shadowsocks 2022 г. и причина, по которой этот проект имеет авторское лево |
+| [sing](https://github.com/sagernet/sing), [sing-quic](https://github.com/sagernet/sing-quic), [sing-anytls](https://github.com/anytls/sing-anytls) | GPL-3.0-or-later | TUIC v5 и AnyTLS, а также причина, по которой проект распространяется на условиях копилефта |
+| [amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go) | MIT | AmneziaWG |
+| [quic-go (sagernet)](https://github.com/SagerNet/quic-go) | MIT | Стек QUIC, на котором работает TUIC |
+| [mieru](https://github.com/enfein/mieru) | GPL-3.0-or-later | Mieru |
+| [mihomo](https://github.com/MetaCubeX/mihomo) | GPL-3.0 | ShadowsocksR |
+| [sing-shadowtls](https://github.com/sagernet/sing-shadowtls), [sing-shadowsocks](https://github.com/sagernet/sing-shadowsocks) | GPL-3.0-or-later | ShadowTLS |
+| [vaydns](https://github.com/net2share/vaydns) | CC0-1.0 | DNS (dnstt, VayDNS) |
+| [kcp-go](https://github.com/xtaci/kcp-go), [smux](https://github.com/xtaci/smux) | MIT | DNS (dnstt, VayDNS) |
+| [juicity](https://github.com/juicity/juicity) v0.5.0, Copyright (c) 2023 juicity | AGPL-3.0 | Juicity |
+| [daeuniverse/outbound](https://github.com/daeuniverse/outbound) c607702d1c85, Copyright (c) 2022-2024 daeuniverse Organization | AGPL-3.0 | Juicity |
 | [netlink](https://github.com/vishvananda/netlink) | Apache-2.0 | Интерфейсы, адреса и маршруты |
 | [miekg/dns](https://github.com/miekg/dns) | BSD-3-Clause | обработка DNS-сообщений |
 | [gorilla/websocket](https://github.com/gorilla/websocket) | BSD-2-Clause | Транспорт WebSocket |
-| [CIRCL](https://github.com/cloudflare/circl) | BSD-3-Clause | Постквантовый обмен ключами |
 | [Wintun](https://www.wintun.net/) | Лицензия на готовые двоичные файлы Wintun | Подписанный драйвер туннеля `wintun.dll` в Windows. |
 | [Среда выполнения .NET и Windows Forms](https://github.com/dotnet/runtime) | MIT | Автономный помощник Windows и среда выполнения приложений в трее |
 | `System.ServiceProcess.ServiceController` | MIT | Управление службами Windows из `CaspianControl.exe` |
@@ -111,4 +112,4 @@ Caspian.
 [WinDivert — Василий (basil00)](https://github.com/basil00/WinDivert/tree/v2.2.2): Windows x64, LGPL-3.0.
 
 
-<!-- English-source-sha256: 6a5d08d8e259a405c11fa59447c1c3afa36a008c8eef3b0eac748f3d5ea7afac -->
+<!-- English-source-sha256: 7db296f4ff6601bb0bece24d76b6d00102ee5b984048325e16267d9860c056a5 -->

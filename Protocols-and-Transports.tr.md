@@ -23,8 +23,8 @@ bir istek listesinden ziyade kabul etmeyi yapar. Her sıra ölçüldü
 
 |  | Çalışıyor | Reddedildi |
 |---|---|---|
-| Bağlantıları paylaş | `vless://` `vmess://` `ss://` `socks://` `trojan://` `hysteria2://` `hy2://` | `tuic://` `ssr://` `wireguard://` `anytls://` `naive+https://` `hysteria://` (versiyon 1) |
-| Yapıştırılan belgeler | Clash ve Clash.Meta YAML, ham xray JSON, her satıra bir bağlantı listesi, bir base64 abonelik blobu | bir abonelik URL'si, base64 ile sarılmış bir Clash belgesi, bir JSON dizisi, ilk satırı yorum olan metin |
+| Bağlantıları paylaş | `vless://` `vmess://` `ss://` `socks://` `trojan://` `hysteria2://` `hy2://` `tuic://` `anytls://` `wireguard://` `naive+https://` `mierus://` `mieru://` `juicity://` `hysteria://` `ssr://` | `naive+quic://` `snell://` `ssh://` |
+| Yapıştırılan belgeler | Clash ve Clash.Meta YAML, tam bir xray JSON yapılandırması veya bunlardan oluşan bir JSON dizisi (v2rayN veya v2rayNG "Custom" yapılandırması, xray için sunulan bir BPB aboneliği), her satıra bir bağlantı listesi, bir base64 abonelik blobu, sing-box JSON, SIP008, WireGuard / AmneziaWG `.conf` | bir abonelik URL'si, base64 ile sarılmış bir Clash belgesi, proxy'si başka bir outbound üzerinden bağlanan bir xray JSON yapılandırması, ilk satırı yorum olan metin |
 | Taşımalar | `raw` (aynı zamanda `tcp` olarak da yazılır), `ws`, `grpc`, `httpupgrade`, `xhttp` (ayrıca `splithttp`), `kcp` ve `mkcp` | `h2`, `h3`, `http`, `quic`, `gun` |
 | Güvenlik | `none`, `tls`, `reality` | `xtls` (eski tür), `allowInsecure` |
 | VLESS akışı | `xtls-rprx-vision`, `xtls-rprx-vision-udp443` veya hiçbiri | diğer tüm değerler |
@@ -36,17 +36,18 @@ ad](https://github.com/Iman/caspian/wiki/Protocols-and-Transports.tr#http2-and-h
 
 Altı şey insanları şaşırttığı için dipnot yerine burada yer alıyorlar:
 
-Yalnızca İLK bağlantı kullanılır. Kırk sunucuyu yapıştırın ve birini yapılandırın; the
-panel size kaç tane bulduğunu söyler. `ss://` ve `socks://`'nin base64 formuna ihtiyacı var
-Kullanıcı bilgilerinin ve düz `method:password@host` yazımı
-reddetti. REALITY yalnızca `raw`, `xhttp` ve `grpc` üzerinde çalışır;
-WebSocket, daha sonra başarısız olmak yerine, yapıştırma zamanında motor tarafından reddedilir.
-Motorun kendisi küçük olmasa da `security=` burada küçük harf olmalıdır.
-ve büyük harf `TLS` size `none` olarak bildirilir. Bir `plugin=`
-`ss://` bağlantısındaki parametre, söylenmeden göz ardı edilir. Ve bir abonelik
-Yapılandırma kutusuna yapıştırılan URL reddedildi çünkü bu kutu yapılandırmaları alıyor:
-adresi yanındaki abonelik alanına gider ve Caspian yalnızca onu getirir
-düğmeye bastığınızda tünelden.
+Listedeki her giriş kullanılabilir. Kırk sunucu yapıştırın; panel birini seçmeniz için hepsini listeler. Siz seçene kadar ilki kullanılır. `ss://` ve `socks://`'nin base64 formuna ihtiyacı var Kullanıcı bilgilerinin ve düz `method:password@host` yazımı reddetti. REALITY yalnızca `raw`, `xhttp` ve `grpc` üzerinde çalışır; WebSocket, daha sonra başarısız olmak yerine, yapıştırma zamanında motor tarafından reddedilir. Motorun kendisi küçük olmasa da `security=` burada küçük harf olmalıdır. ve büyük harf `TLS` size `none` olarak bildirilir. Bir `plugin=` `ss://` bağlantısındaki parametre, söylenmeden göz ardı edilir. Ve bir abonelik Yapılandırma kutusuna yapıştırılan URL reddedildi çünkü bu kutu yapılandırmaları alıyor: adresi yanındaki abonelik alanına gider ve Caspian yalnızca onu getirir düğmeye bastığınızda tünelden.
+
+Tam bir xray JSON yapılandırması yalnızca proxy'si için okunur, başka hiçbir şey için
+değil. Her nesne listede bir giriştir ve remarks alanıyla adlandırılır. Her birinden proxy
+etiketli outbound alınır, yoksa bir proxy protokolündeki ilk outbound; stream ayarları
+yazıldığı gibi korunur, buna finalmask, soket seçenekleri, bir TCP HTTP başlığı ve TLS parmak
+izi, ALPN ve sunucu adı dahildir. Yapılandırmanın inbound'ları, yönlendirmesi, DNS'i,
+policy'si ve diğer outbound'ları yok sayılır, çünkü bunlara kutu kendisi karar verir. İçinde
+proxy sunucusu olmayan bir yapılandırma, örneğin proxy'si bir freedom outbound olan bir BPB
+girişi, reddedilir. dialer proxy veya proxy settings ile başka bir outbound üzerinden
+zincirlenen bir proxy de reddedilir: bunun yerine parçayı (fragment) proxy'nin kendi
+finalmask'ına koyun, BPB zaten böyle yazar.
 
 Bunlardan hangisinin gerçek bayt taşıdığı ve hangisinin olduğu da dahil olmak üzere resmin tamamı
 çıkış adresinin yakalandığı donanımda uçtan uca kanıtlanmıştır.
@@ -54,6 +55,126 @@ Bunlardan hangisinin gerçek bayt taşıdığı ve hangisinin olduğu da dahil o
 iddiaları var ve bu proje bunların bulanıklaşmasına izin vermiyor.
 
 <a id="protocols-and-transports-1"></a>
+## Yeni yöntemler ve biçimler
+
+Yeni yöntemler ve biçimler main dalındadır, v0.2.14 içinde yoktur ve bir sonraki sürümle gelecektir.
+
+WireGuard, AmneziaWG, TUIC v5 ve AnyTLS yapıştırılıp çalıştırılabilir. sing-box JSON ve SIP008 de öyle. Bir Clash profili `wireguard`, `tuic` ve `anytls` vekilleri de içerebilir. Bir listede yeni türdeki bağlantılar eski türlerden sonra numaralanır; böylece kaydedilmiş seçim aynı sunucuda kalır.
+
+Dördü de TCP ve UDP taşır. Kanıt yalnızca geri döngü üzerindedir: `test/tunnel` içindeki testler trafiği açık kitaplıklarla kurulan sunuculardan geçirir. Hiçbiri donanımda, gerçek bir erişim noktasında veya gerçek bir sağlayıcıyla denenmemiştir. Bağlanma şeklinizi veya yerinizi değiştirecek olup cihazın uyamayacağı bir ayar sessizce atılmaz, reddedilir.
+
+### WireGuard
+
+Bir WireGuard `.conf` dosyası, bir `wireguard://` bağlantısı, bir sing-box `wireguard` endpoint veya bir Clash `wireguard` vekili yapıştırın.
+
+```
+[Interface]
+PrivateKey = CLIENT_PRIVATE_KEY
+Address = 10.66.0.2/32
+
+[Peer]
+PublicKey = SERVER_PUBLIC_KEY
+AllowedIPs = 0.0.0.0/0
+Endpoint = 192.0.2.1:51820
+```
+
+Reddedilenler: birden fazla peer; `0.0.0.0/0` içermeyen `AllowedIPs`; eksik veya hatalı anahtar; `PostUp`, `Table`, `FwMark` ve komut çalıştıran veya yönlendirmeyi değiştiren diğer satırlar. `DNS` satırı yok sayılır, çünkü DNS kararını cihaz verir. Sunucuya UDP ile ulaşılır; UDP engelleyen bir ağ bunu da engeller.
+
+### AmneziaWG
+
+`.conf` dosyasını AmneziaWG satırlarıyla birlikte yapıştırın. Cihaz `Jc`, `Jmin`, `Jmax`, `S1`, `S2`, `H1` ile `H4` arasını, `I1` ile `I5` arasını, `J1` ile `J3` arasını ve `Itime` değerini okur.
+
+```
+[Interface]
+PrivateKey = CLIENT_PRIVATE_KEY
+Address = 10.66.0.2/32
+Jc = 4
+Jmin = 40
+Jmax = 70
+S1 = 15
+S2 = 25
+H1 = 1111
+H2 = 2222
+H3 = 3333
+H4 = 4444
+
+[Peer]
+PublicKey = SERVER_PUBLIC_KEY
+AllowedIPs = 0.0.0.0/0
+Endpoint = 192.0.2.1:51820
+```
+
+Reddedilenler: daha yeni ayarlar olan `S3`, `S4` ve başlık aralıkları ile WireGuard için reddedilen her şey. Sunucuya UDP ile ulaşılır.
+
+### TUIC v5
+
+Bir `tuic://` bağlantısı, bir sing-box `tuic` outbound veya bir Clash `tuic` vekili yapıştırın.
+
+```
+tuic://11111111-2222-4333-8444-555555555555:PASSWORD@192.0.2.1:443?alpn=h3&congestion_control=bbr&sni=example.com
+```
+
+Bağlantıdan okunan parametreler `congestion_control`, `udp_relay_mode`, `alpn`, `sni`, `allow_insecure` ve `pcs` değerleridir. Başka her şey reddedilir; `disable_sni` ve sürüm 4 `token` de reddedilir. Sertifika doğrulanır ve motor `allow_insecure=1` değerini reddeder. Sunucuya UDP ile ulaşılır.
+
+### AnyTLS
+
+Bir `anytls://` bağlantısı, bir sing-box `anytls` outbound veya bir Clash `anytls` vekili yapıştırın.
+
+```
+anytls://PASSWORD@192.0.2.1:443/?sni=example.com
+```
+
+Bağlantıdan okunan parametreler `sni`, `insecure`, `alpn`, `fp` ve `pcs` değerleridir. TCP üzerinde TLS zorunludur ve motor `insecure=1` değerini reddeder. Sunucuya TCP ile ulaşılır. UDP bu bağlantının içinde taşınır; bu yüzden sunucu UDP over TCP sürüm 2 desteklemelidir.
+
+### sing-box JSON ve SIP008
+
+Bir sing-box belgesinden yalnızca sunucular alınır: outbound girdileri ve WireGuard endpoint girdileri. Yönlendirmesi, DNS ayarı ve grupları yok sayılır. `detour`, çoğullama, istemci sertifikası veya bilinmeyen bir gizleme reddedilir. Bir SIP008 belgesinden her sunucu alınır; eklenti gerektiren sunucu reddedilir.
+
+```json
+{"outbounds":[{"type":"tuic","server":"192.0.2.1","server_port":443,
+  "uuid":"11111111-2222-4333-8444-555555555555","password":"PASSWORD",
+  "tls":{"enabled":true,"server_name":"example.com"}}]}
+```
+
+```json
+{"version":1,"servers":[{"server":"192.0.2.1","server_port":8388,
+  "method":"aes-256-gcm","password":"PASSWORD"}]}
+```
+
+### Sınırlar
+
+SNI sahteciliği bu yöntemlerin hiçbirine uygulanmaz. Panel, sunucunun yanıt verip vermediğini bir TCP bağlantısı açarak denetler. UDP ile erişilen sunucular (WireGuard, AmneziaWG, TUIC v5, Juicity, Hysteria 1, Hysteria2 ve UDP üzerinden Mieru) ile DNS tüneli ve Tor için bunu yapmaz. Bu yüzden böyle bir sunucu kapalıysa açılışta bildirilmez.
+
+### Sekiz yöntem daha
+
+Sekiz yöntem daha yapıştırılıp çalıştırılabilir: NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, köprülerle Tor ve DNS tüneli. Yalnızca loopback üzerinde kanıtlanmışlardır; donanımda, gerçek bir erişim noktasında veya gerçek bir sağlayıcıyla denenmemiştir.
+
+| Yöntem | Ne yapıştırılır |
+|---|---|
+| NaiveProxy | `naive+https://` bağlantısı, naiveproxy `config.json` dosyası veya sing-box `naive` |
+| ShadowTLS | `shadowtls` için `detour` içeren sing-box `shadowsocks` veya `shadow-tls` ile Clash `ss` |
+| Mieru | `mierus://` veya `mieru://` bağlantısı ya da Clash `mieru` |
+| Juicity | `juicity://` bağlantısı |
+| Hysteria 1 | `hysteria://` bağlantısı, JSON istemci yapılandırması ya da Clash veya sing-box `hysteria` |
+| ShadowsocksR | `ssr://` bağlantısı veya Clash `ssr` |
+| Tor | Her satırda bir köprü: `obfs4`, `webtunnel`, `meek_lite` veya düz köprü. Birkaç satır tek bir giriş sayılır |
+| DNS tüneli | Aşağıda gösterilen bir JSON nesnesi |
+
+DNS tünelinin ne dnstt ne de VayDNS içinde standart bir paylaşım bağlantısı vardır; bu yüzden Caspian kendine özgü bir JSON nesnesi alır. `transport` değeri `udp`, `dot` veya `doh` olur. `resolver` `host:port` biçimindedir, `doh` için ise bir `https` adresidir. `username` ve `password` isteğe bağlıdır ve tünel sunucusunun arkasındaki SOCKS5 vekili içindir. `vaydns` değeri `true` ise VayDNS biçimi seçilir. Cihaz çözümleyiciyi tünelin dışından yönlendirir.
+
+```json
+{"dnstunnel":{"domain":"t.example.com","publicKey":"SERVER_PUBLIC_KEY_64_HEX",
+  "transport":"doh","resolver":"https://doh.example.com/dns-query"}}
+```
+
+Tor tarafınızdan kurulmalıdır; Caspian onu birlikte sunmaz ve indirmez. ShadowTLS, NaiveProxy, DNS tüneli ve Tor UDP taşımaz. Mieru doğru bir saat ister. ShadowsocksR çağdaş bir koruma vermez ve `none` şifresi hiçbir şeyi şifrelemez. Buradaki NaiveProxy Chromium değildir ve tanınması daha kolaydır. `juicity-server` UDP paketlerini 2048 bayta keser.
+
+ShadowTLS, NaiveProxy, DNS tüneli ve Tor ile cihazlarınızdan gelen UDP düşürülür ve asla doğrudan gönderilmez. Ad sorguları yine çalışır, çünkü cihaz çözümleyicilerine vekil üzerinden TCP ile sorar. UDP kapalı olan bir Hysteria 1 veya ShadowsocksR sunucusunda ad sorguları çalışmaz, çünkü cihaz bu yöntemlerde çözümleyicilerine UDP ile sorar.
+
+Reddedilenler: Hysteria 1 için `faketcp` ve `wechat-video`; `snowflake` köprüleri ve `proxy=` ya da `targets=` içeren her köprü satırı; ShadowTLS sürüm 1; sertifika denetimini kapatan profiller.
+
+Açmadan önce Tor kurun: Debian, Ubuntu ve Raspberry Pi OS üzerinde (Tor Project deposundan) `apt install tor obfs4proxy`, Fedora üzerinde `dnf install tor obfs4`, macOS üzerinde `brew install tor obfs4proxy` veya `sudo port install tor`, Windows üzerinde Tor Expert Bundle paketini `C:\Program Files\Tor` klasörüne açın. MacPorts içinde `obfs4proxy` yoktur, bu yüzden orada yalnızca düz köprüler çalışır. `webtunnel` köprüleri `lyrebird` ister. Bir şey eksikse panel adımları gösterir. Tor'un başlaması üç dakikayı bulabilir.
+
 ## Protokoller ve aktarımlar
 
 Bir paylaşım bağlantısı üç ayrı şeyi taşır ve onları ayrı tutmaya yardımcı olur:
@@ -62,7 +183,7 @@ bu ulaşımın etrafında. TLS ve VLESS bağlantısıyla WebSocket üzerinden bi
 REALITY ile düz TCP üzerinden aynı türe ulaşan aynı protokoldür
 sunucuya iki farklı yoldan. Farklı şekillerde başarısız olurlar.
 
-Proxy protokolleri yukarıda listelenen yedi şemadır. VLESS en çok
+Proxy protokolleri yukarıda listelenen şemalardır. VLESS en çok
 bu belgedeki örneklerde kullanılmaktadır çünkü REALITY bunun için tasarlanmıştır. Hiçbir şey
 cihazda buna özeldir. Ayrıştırıcı bir açıklama üretir,
 `internal/xcfg`, bunun ve kutunun geri kalanının etrafında bir motor belgesi oluşturur
@@ -168,6 +289,18 @@ Bu modülün kendi bağımlılığından oluşturulmuş gerçek bir xray-core ö
 | ÇORAP | TCP (ham) | hiçbiri | evet |
 | Trojan | TCP (ham) | TLS, özet tarafından sabitlendi | evet |
 | Hysteria2 ve `hy2` takma adı | HIZLI | TLS, özet tarafından sabitlendi | evet |
+| NaiveProxy | HTTP/2 | TLS | evet |
+| ShadowTLS v3 | tcp (raw) | TLS + Shadowsocks | evet |
+| Mieru | tcp (raw) | Mieru | evet |
+| Juicity | QUIC | TLS | evet |
+| Hysteria 1 | QUIC | TLS | evet |
+| ShadowsocksR | tcp (raw) | aes-256-ctr | evet |
+| DNS tüneli (dnstt) | DNS / UDP | Noise | evet |
+| Tor | tcp (raw) | Tor | evet |
+| TUIC v5 | QUIC | TLS, özet tarafından sabitlendi | evet |
+| AnyTLS | TCP (ham) | TLS, özet tarafından sabitlendi | evet |
+| WireGuard | UDP | WireGuard | evet |
+| AmneziaWG | UDP | AmneziaWG | evet |
 
 Dört kontrol, tüneli atlayan bir isteğin geçmesini durdurur ve dördü de
 düzyazıda iddia edilmek yerine koşun. Müşteriye asla nerede olduğu söylenmez.
@@ -185,8 +318,12 @@ yalnızca aes-256-gcm, çünkü 2022 şifreleri farklı bir kod yolu kullanıyor
 bir TCP isteği taşır ve UDP ilişkilendirmesi kapalıdır. Her şey geri döngüde, yani
 hiçbir çıkış IP'si yakalanmaz ve hiçbiri yakalanamaz.
 
+Son dört satır daha yenidir ve yukarıdaki paragraftan farklıdır. TUIC, WireGuard ve AmneziaWG sunucuya UDP ile ulaşır ve dördü de UDP datagramlarıyla sınanmıştır. TUIC ve AnyTLS, xray-core ile değil, kendi kitaplıklarıyla kurulan sunuculara karşı çalışır.
+
+TUIC v5 üstündeki sekiz satır en yenileridir. Mieru, Juicity, Hysteria 1 ve ShadowsocksR UDP datagramlarıyla da denenmiştir. DNS tüneli satırı herkese açık `dnstt` sunucusuna karşı çalışır. Tor satırı `tor` yerine geçen bir program kullanır; gerçek Tor çalıştırılmamıştır.
+
 `TestEveryProtocolTheParserAcceptsIsDrivenEndToEnd` kabul edilen şemayı okur
-`internal/link`'nin kaynağından liste çıkar, dolayısıyla sekizinci şema eklenemez
+`internal/link`'nin kaynağından liste çıkar, dolayısıyla başka bir şema eklenemez
 burada satır olmadan.
 
 <a id="what-has-actually-been-proven-on-hardware"></a>
@@ -202,7 +339,7 @@ ayrıştırıcının kabul ettiği şey değildir ve geri döngü paketinin taş
 | VLESS | ws (WebSocket) | TLS | evet, CDN aracılığıyla |
 | VLESS | httpyükseltme | TLS | evet, CDN aracılığıyla |
 | VLESS | xhttp | TLS | evet |
-| VMess, Trojan, Shadowsocks, ÇORAP, Hysteria2 | herhangi biri | herhangi biri | hayır |
+| VMess, Trojan, Shadowsocks, ÇORAP, Hysteria2, TUIC, AnyTLS, WireGuard, AmneziaWG, NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, Tor, DNS | herhangi biri | herhangi biri | hayır |
 
 Bunların her biri, sisteme bağlı gerçek bir telefonda gerçek bir tarayıcı çalıştırılarak kanıtlanmıştır.
 sıcak nokta. Çıkış adresi iki bağımsız kaynaktan alındı ve eşleştirildi
@@ -237,7 +374,9 @@ VLESS katmanının kendisine uygulanan X25519 ile birleştirilmiş kuantum sonra
 onun altında değil. Yani trafik şifrelenir ve şu şekilde şifrelenir:
 Bugün onu kaydeden bir saldırgana karşı güvende kalmak için tasarlanmış bir şey ve
 daha sonra bir kuantum bilgisayarı var. `encryption=none` VE'yi taşıyan bir bağlantı
-`security=none`'de bunların ikisi de yok ve bu reddedilecek kombinasyon.
+`security=none`'de bunların ikisi de yok ve onu başka hiçbir şey şifrelemez.
+
+Şifrelemesiz bir yapılandırma da çalışır: TLS, REALITY veya VLESS Encryption olmadan herkese açık bir sunucuya VLESS, herkese açık bir sunucuya SOCKS ve `none` şifresiyle ShadowsocksR. Panel, internet sağlayıcınızın ziyaret ettiğiniz sitelerin adlarını ve adreslerini görebileceği, yapılandırmadaki giriş bilgisini kopyalayabileceği ve HTTPS olmayan her sayfayı okuyabileceği uyarısını verir. TLS veya REALITY içeren bir yapılandırma isteyin. Böyle bir yapılandırmada sahte SNI ve TLS bölme reddedilir.
 
 Bu, Gürültü Protokolü Çerçevesi DEĞİLDİR (noiseprotocol.org). Bunda hiçbir şey yok
 cihazda, satıcının paylaşım bağlantısı ayrıştırıcısında veya motorda Gürültü uygular.
@@ -316,4 +455,4 @@ dahil.
 Caspian kılavuzları: [kurulum ve desteklenen protokoller](https://github.com/Iman/caspian/wiki/Home.tr) · [DPI'yı aşmak için SNI sahtekarlığı: kurulum ve sınırlar](https://github.com/Iman/caspian/wiki/SNI-Spoofing.tr).
 
 
-<!-- English-source-sha256: caae2c1c2ed8f7b292b28b1371b95851d6f133b60ac1e202d1b6a74a314aeadc -->
+<!-- English-source-sha256: 61154eb6944226295d9c77cad3d9090f5c292946306d29a3830f1aba8963eaa9 -->

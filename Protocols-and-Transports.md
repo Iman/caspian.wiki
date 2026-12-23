@@ -21,8 +21,8 @@ does the accepting rather than from a wish list. Every row was measured against
 
 | | It works | It is refused |
 |---|---|---|
-| Share links | `vless://` `vmess://` `ss://` `socks://` `trojan://` `hysteria2://` `hy2://` | `tuic://` `ssr://` `wireguard://` `anytls://` `naive+https://` `hysteria://` (version 1) |
-| Pasted documents | Clash and Clash.Meta YAML, raw xray JSON, a list of links one per line, a base64 subscription blob | a subscription URL, a base64-wrapped Clash document, a JSON array, text whose first line is a comment |
+| Share links | `vless://` `vmess://` `ss://` `socks://` `trojan://` `hysteria2://` `hy2://` `tuic://` `anytls://` `wireguard://` `naive+https://` `mierus://` `mieru://` `juicity://` `hysteria://` `ssr://` | `naive+quic://` `snell://` `ssh://` |
+| Pasted documents | Clash and Clash.Meta YAML, a full xray JSON config or a JSON array of them (a v2rayN or v2rayNG "Custom" config, a BPB subscription served for xray), a list of links one per line, a base64 subscription blob, sing-box JSON, SIP008, WireGuard / AmneziaWG `.conf` | a subscription URL, a base64-wrapped Clash document, an xray JSON config whose proxy dials through another outbound, text whose first line is a comment |
 | Transports | `raw` (also written `tcp`), `ws`, `grpc`, `httpupgrade`, `xhttp` (also `splithttp`), `kcp` and `mkcp` | `h2`, `h3`, `http`, `quic`, `gun` |
 | Security | `none`, `tls`, `reality` | `xtls` (the legacy kind), `allowInsecure` |
 | VLESS flow | `xtls-rprx-vision`, `xtls-rprx-vision-udp443`, or none | every other value |
@@ -34,22 +34,143 @@ name](https://github.com/Iman/caspian/wiki/Protocols-and-Transports#http2-and-ht
 
 Six things surprise people, so they are here rather than in a footnote:
 
-Only the FIRST link is used. Paste forty servers and you configure one; the
-panel tells you how many it found. `ss://` and `socks://` need the base64 form
-of their user information, and the plain `method:password@host` spelling is
-refused. REALITY works over `raw`, `xhttp` and `grpc` only, so pairing it with
-WebSocket is refused by the engine at paste time rather than failing later.
-`security=` has to be lowercase here even though the engine itself does not
-care, and an uppercase `TLS` is reported back to you as `none`. A `plugin=`
-parameter on an `ss://` link is ignored without saying so. And a subscription
-URL pasted into the config box is refused, because that box takes configs: the
-address goes in the subscription field beside it, and Caspian fetches it only
-when you press the button, through the tunnel.
+A list offers every entry. Paste forty servers, and the panel lists them for you to choose one; the first is used until you choose. `ss://` and `socks://` need the base64 form of their user information, and the plain `method:password@host` spelling is refused. REALITY works over `raw`, `xhttp` and `grpc` only, so pairing it with WebSocket is refused by the engine at paste time rather than failing later. `security=` has to be lowercase here even though the engine itself does not care, and an uppercase `TLS` is reported back to you as `none`. A `plugin=` parameter on an `ss://` link is ignored without saying so. And a subscription URL pasted into the config box is refused, because that box takes configs: the address goes in the subscription field beside it, and Caspian fetches it only when you press the button, through the tunnel.
+
+A full xray JSON config is read for its proxy and nothing else. Each object is
+one entry in the list, named by its remarks field. From each one the outbound
+tagged proxy is taken, or else the first outbound in a proxy protocol; its
+stream settings are kept as written, including finalmask, socket options, a TCP
+HTTP header and TLS fingerprint, ALPN and server name. The config's inbounds,
+routing, DNS, policy and other outbounds are ignored, because the box decides
+those itself. A config with no proxy server in it, such as a BPB entry whose
+proxy is a freedom outbound, is refused. So is a proxy chained through another
+outbound by dialer proxy or proxy settings: put a fragment in the proxy's own
+finalmask instead, which is how BPB already writes it.
 
 The full picture, including which of these have carried real bytes and which
 have been proven end to end on hardware with an exit address captured, is under
 [Protocols and transports](https://github.com/Iman/caspian/wiki/Protocols-and-Transports#protocols-and-transports). Those are three different
 claims and this project does not let them blur.
+
+## New methods and formats
+
+The new methods and formats are in the main branch, not in v0.2.14, and arrive with the next release.
+
+WireGuard, AmneziaWG, TUIC v5 and AnyTLS can be pasted and run. So can sing-box JSON and SIP008. A Clash profile may also carry `wireguard`, `tuic` and `anytls` proxies. In a list, links of the new kinds are numbered after the older kinds, so a saved choice keeps its server.
+
+All four carry TCP and UDP. The proof is on loopback only: tests in `test/tunnel` send traffic through servers built from the public libraries. None has been tried on hardware, on a real hotspot or with a real provider. A setting that would change how or where you connect, and that this box cannot honour, is refused and not dropped.
+
+### WireGuard
+
+Paste a WireGuard `.conf` file, a `wireguard://` link, a sing-box `wireguard` endpoint or a Clash `wireguard` proxy.
+
+```
+[Interface]
+PrivateKey = CLIENT_PRIVATE_KEY
+Address = 10.66.0.2/32
+
+[Peer]
+PublicKey = SERVER_PUBLIC_KEY
+AllowedIPs = 0.0.0.0/0
+Endpoint = 192.0.2.1:51820
+```
+
+Refused: more than one peer; `AllowedIPs` without `0.0.0.0/0`; a missing or bad key; `PostUp`, `Table`, `FwMark` and other lines that run commands or change routing. The `DNS` line is ignored, because this box decides DNS. The server is reached over UDP, so a network that blocks UDP blocks it.
+
+### AmneziaWG
+
+Paste the `.conf` file with its AmneziaWG lines. The box reads `Jc`, `Jmin`, `Jmax`, `S1`, `S2`, `H1` to `H4`, `I1` to `I5`, `J1` to `J3` and `Itime`.
+
+```
+[Interface]
+PrivateKey = CLIENT_PRIVATE_KEY
+Address = 10.66.0.2/32
+Jc = 4
+Jmin = 40
+Jmax = 70
+S1 = 15
+S2 = 25
+H1 = 1111
+H2 = 2222
+H3 = 3333
+H4 = 4444
+
+[Peer]
+PublicKey = SERVER_PUBLIC_KEY
+AllowedIPs = 0.0.0.0/0
+Endpoint = 192.0.2.1:51820
+```
+
+Refused: `S3`, `S4` and header ranges, which are newer settings, and everything refused for WireGuard. The server is reached over UDP.
+
+### TUIC v5
+
+Paste a `tuic://` link, a sing-box `tuic` outbound or a Clash `tuic` proxy.
+
+```
+tuic://11111111-2222-4333-8444-555555555555:PASSWORD@192.0.2.1:443?alpn=h3&congestion_control=bbr&sni=example.com
+```
+
+The link parameters read are `congestion_control`, `udp_relay_mode`, `alpn`, `sni`, `allow_insecure` and `pcs`. Anything else is refused, and so are `disable_sni` and a version 4 `token`. The certificate is checked, and the engine refuses `allow_insecure=1`. The server is reached over UDP.
+
+### AnyTLS
+
+Paste an `anytls://` link, a sing-box `anytls` outbound or a Clash `anytls` proxy.
+
+```
+anytls://PASSWORD@192.0.2.1:443/?sni=example.com
+```
+
+The link parameters read are `sni`, `insecure`, `alpn`, `fp` and `pcs`. TLS over TCP is required, and the engine refuses `insecure=1`. The server is reached over TCP. UDP travels inside that connection, so the server must support UDP over TCP version 2.
+
+### sing-box JSON and SIP008
+
+From a sing-box document only the servers are taken: the outbounds and the WireGuard endpoints. Its routing, DNS and groups are ignored. A `detour`, multiplexing, a client certificate or an unknown obfuscation is refused. From a SIP008 document each server is taken, and a server that needs a plugin is refused.
+
+```json
+{"outbounds":[{"type":"tuic","server":"192.0.2.1","server_port":443,
+  "uuid":"11111111-2222-4333-8444-555555555555","password":"PASSWORD",
+  "tls":{"enabled":true,"server_name":"example.com"}}]}
+```
+
+```json
+{"version":1,"servers":[{"server":"192.0.2.1","server_port":8388,
+  "method":"aes-256-gcm","password":"PASSWORD"}]}
+```
+
+### Limits
+
+SNI spoofing does not apply to any of these methods. The panel checks that a server answers by opening a TCP connection. It does not do this for a server reached over UDP (WireGuard, AmneziaWG, TUIC v5, Juicity, Hysteria 1, Hysteria2 and Mieru over UDP), or for a DNS tunnel or Tor. So a server of that kind that is down is not reported at start.
+
+### Eight further methods
+
+Eight further methods can be pasted and run: NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, Tor with bridges and a DNS tunnel. They are proven on loopback only, not on hardware, on a real hotspot or with a real provider.
+
+| Method | What to paste |
+|---|---|
+| NaiveProxy | `naive+https://` link, the `config.json` of naiveproxy, or sing-box `naive` |
+| ShadowTLS | sing-box `shadowsocks` with a `detour` to `shadowtls`, or Clash `ss` with `shadow-tls` |
+| Mieru | `mierus://` or `mieru://` link, or Clash `mieru` |
+| Juicity | `juicity://` link |
+| Hysteria 1 | `hysteria://` link, the JSON client config, or Clash or sing-box `hysteria` |
+| ShadowsocksR | `ssr://` link or Clash `ssr` |
+| Tor | Bridge lines, one per line: `obfs4`, `webtunnel`, `meek_lite` or plain. Several lines are one entry |
+| DNS tunnel | A JSON object, shown below |
+
+A DNS tunnel has no standard share link, in dnstt or in VayDNS, so Caspian takes a JSON object of its own. `transport` is `udp`, `dot` or `doh`. `resolver` is `host:port`, or an `https` address for `doh`. `username` and `password` are optional and are for the SOCKS5 proxy behind the tunnel server. `vaydns` set to `true` selects the VayDNS wire format. The box routes the resolver outside the tunnel.
+
+```json
+{"dnstunnel":{"domain":"t.example.com","publicKey":"SERVER_PUBLIC_KEY_64_HEX",
+  "transport":"doh","resolver":"https://doh.example.com/dns-query"}}
+```
+
+Tor must be installed by you; Caspian ships none and downloads none. ShadowTLS, NaiveProxy, the DNS tunnel and Tor carry no UDP. Mieru needs a correct clock. ShadowsocksR gives no modern protection, and its cipher `none` encrypts nothing. NaiveProxy here is not Chromium and is easier to recognise. `juicity-server` cuts UDP packets to 2048 bytes.
+
+With ShadowTLS, NaiveProxy, the DNS tunnel and Tor, UDP from your devices is dropped and never sent directly. Name lookups still work, because the box asks its resolvers over TCP through the proxy. A Hysteria 1 or ShadowsocksR server with UDP turned off breaks name lookups, because the box asks its resolvers over UDP through these methods.
+
+Refused: `faketcp` and `wechat-video` for Hysteria 1; `snowflake` bridges and any bridge line with `proxy=` or `targets=`; ShadowTLS version 1; and a profile that turns certificate checks off.
+
+Install Tor before you switch on: `apt install tor obfs4proxy` on Debian, Ubuntu and Raspberry Pi OS (from the Tor Project repository), `dnf install tor obfs4` on Fedora, `brew install tor obfs4proxy` or `sudo port install tor` on macOS, and the Tor Expert Bundle unpacked to `C:\Program Files\Tor` on Windows. MacPorts has no `obfs4proxy`, so only plain bridges work there. `webtunnel` bridges need `lyrebird`. If something is missing, the panel shows the steps. Tor can take up to three minutes to start.
 
 ## Protocols and transports
 
@@ -59,7 +180,7 @@ around that transport. A VLESS link over WebSocket with TLS and a VLESS link
 over plain TCP with REALITY are the same protocol reaching the same kind of
 server by two different routes. They fail in different ways.
 
-The proxy protocols are the seven schemes listed above. VLESS is the one most of
+The proxy protocols are the schemes listed above. VLESS is the one most of
 this document's examples use, because it is what REALITY is built for. Nothing
 in the appliance is specific to it. The parser produces a description,
 `internal/xcfg` composes an engine document around it, and the rest of the box
@@ -162,6 +283,18 @@ product path, unmodified: `link.Parse`, then `xcfg.Build`, then
 | SOCKS | tcp (raw) | none | yes |
 | Trojan | tcp (raw) | TLS, pinned by digest | yes |
 | Hysteria2, and the `hy2` alias | QUIC | TLS, pinned by digest | yes |
+| NaiveProxy | HTTP/2 | TLS | yes |
+| ShadowTLS v3 | tcp (raw) | TLS + Shadowsocks | yes |
+| Mieru | tcp (raw) | Mieru | yes |
+| Juicity | QUIC | TLS | yes |
+| Hysteria 1 | QUIC | TLS | yes |
+| ShadowsocksR | tcp (raw) | aes-256-ctr | yes |
+| DNS tunnel (dnstt) | DNS / UDP | Noise | yes |
+| Tor | tcp (raw) | Tor | yes |
+| TUIC v5 | QUIC | TLS, pinned by digest | yes |
+| AnyTLS | tcp (raw) | TLS, pinned by digest | yes |
+| WireGuard | UDP | WireGuard | yes |
+| AmneziaWG | UDP | AmneziaWG | yes |
 
 Four controls stop a request that skipped the tunnel from passing, and all four
 run rather than being asserted in prose. The client is never told where the
@@ -179,8 +312,12 @@ aes-256-gcm only, because the 2022 ciphers take a different code path. Every row
 carries a TCP request, and UDP associate is off. Everything is on loopback, so
 no exit IP is captured and none can be.
 
+The last four rows are newer and differ from the paragraph above. TUIC, WireGuard and AmneziaWG reach the server over UDP, and all four were also driven with UDP datagrams. TUIC and AnyTLS run against servers built from their own libraries, not from xray-core.
+
+The eight rows above TUIC v5 are newer still. Mieru, Juicity, Hysteria 1 and ShadowsocksR were also driven with UDP datagrams. The DNS tunnel row runs against the public `dnstt` server. The Tor row uses a stand-in program in place of `tor`, so no real Tor has run.
+
 `TestEveryProtocolTheParserAcceptsIsDrivenEndToEnd` reads the accepted-scheme
-list out of `internal/link`'s source, so an eighth scheme cannot be added
+list out of `internal/link`'s source, so another scheme cannot be added
 without a row here.
 
 ### What has actually been proven on hardware
@@ -195,7 +332,7 @@ is not what the parser accepts, and it is not what the loopback suite carries.
 | VLESS | ws (WebSocket) | TLS | yes, through a CDN |
 | VLESS | httpupgrade | TLS | yes, through a CDN |
 | VLESS | xhttp | TLS | yes |
-| VMess, Trojan, Shadowsocks, SOCKS, Hysteria2 | any | any | no |
+| VMess, Trojan, Shadowsocks, SOCKS, Hysteria2, TUIC, AnyTLS, WireGuard, AmneziaWG, NaiveProxy, ShadowTLS, Mieru, Juicity, Hysteria 1, ShadowsocksR, Tor, DNS | any | any | no |
 
 Each of those was proven by driving a real browser on a real phone joined to the
 hotspot. The exit address was captured from two independent sources and matched
@@ -229,7 +366,9 @@ post-quantum resistance combined with X25519, applied at the VLESS layer itself
 rather than underneath it. So the traffic is encrypted, and it is encrypted by
 something designed to stay secure against an attacker who records it today and
 has a quantum computer later. A link carrying `encryption=none` AND
-`security=none` has neither, and that is the combination to refuse.
+`security=none` has neither, and nothing else encrypts it.
+
+A config with no encryption also runs: VLESS to a public server without TLS, REALITY or VLESS Encryption, SOCKS to a public server, and ShadowsocksR with the cipher `none`. The panel warns that the internet provider can see the names and addresses of the sites visited, can copy the login in the config, and can read any page that is not HTTPS. Ask for a TLS or REALITY config. Fake SNI and TLS splitting are refused for such a config.
 
 This is NOT the Noise Protocol Framework (noiseprotocol.org). Nothing in this
 appliance, in the vendored share-link parser, or in the engine implements Noise.
