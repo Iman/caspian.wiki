@@ -64,6 +64,8 @@ iifname“wlan0”oifname“eth0”删除评论“失败关闭：客户端流量
 成本在规则集自己的标头中说明，而不是发现：`apt
 当设备打开时，从盒子上的 shell 进行更新失败。
 
+在 Windows 上，Caspian 服务崩溃后，对计算机自身流量的这种保护不成立：计算机会重新使用它自己的互联网连接。2026 年 12 月 23 日实测。
+
 <a id="there-is-an-emergency-cut-that-does-not-take-the-hotspot-with-it"></a>
 ### 有紧急切断，不会带走热点
 
@@ -110,7 +112,7 @@ DHCPNAK。
 <a id="you-get-your-wifi-back"></a>
 ### 您将恢复 WiFi
 
-每个网络更改都会写入 `/var/lib/caspian/netcfg.journal` 及其
+每个网络更改都会写入 `/var/lib/caspian-service/netcfg.journal` 及其
 **在**制作之前进行反向播放，关闭会反向重播这些内容。这
 记录位于磁盘上而不是内存中，因此进程被终止或断电会导致
 不要失去它。一个在变化过程中死亡的盒子会在查看之前重播记录
@@ -386,4 +388,4 @@ SNI 欺骗来源：[patterniha/SNI-Spoofing](https://github.com/patterniha/SNI-S
 Caspian指南：[设置和支持的协议](https://github.com/Iman/caspian/wiki/Home.zh)·[用于 DPI 规避的 SNI 欺骗：设置和限制](https://github.com/Iman/caspian/wiki/SNI-Spoofing.zh)。
 
 
-<!-- English-source-sha256: cec3c304baae70d78d55833d249b11d8b1e3244db09a2b19b771a5f28b48f892 -->
+<!-- English-source-sha256: 30eb02c2cdc9096e40f363cc35e888fc7ec7f3dbf1391cc06f8d2ed4d425dbe4 -->
