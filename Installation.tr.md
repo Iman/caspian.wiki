@@ -168,7 +168,7 @@ web paneli. Web paneli, sıcak noktayı ve proxy tünelini test eder.
 Aşağıdaki PowerShell yöntemi geliştiriciler içindir. Caspian'ı bundan inşa ediyor
 depoyu açar ve Windows hizmetlerini yükler.
 
-Bu yöntem şu ek programlara ihtiyaç duyar:
+Bu yöntem için ayrıca şunlar gerekir:
 
 - Bir yönetici hesabı.
 - Aktif bir internet bağlantısı.
@@ -342,7 +342,9 @@ Bir sonraki başlatmada Caspian, durdurulan hizmetleri yönetici yetkisiyle bir 
 <a id="automated-one-line"></a>
 #### Otomatik: tek satır
 
+```
 sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
+```
 
 Yükleyici hangi makinede olduğunu bulur ve eşleşen ikili dosyayı indirir
 en son sürümden itibaren ve indirmenin eşleşmiyor olması durumunda reddeder
@@ -365,7 +367,9 @@ proje ARMv7 kodunu ARMv6 makinelerine gönderdi ve onları ölüme terk etti
 Komut dosyasını bir kabuğa aktarmadan önce okuyun. Bu tavsiye formalite değil
 bu tür yazılımlar için ve komut dosyası okunmak için yazılmıştır.
 
-bukle -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh | daha az
+```
+curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh | less
+```
 
 Yukarıdaki komut betiği görüntüler; Caspian'ı yüklemez veya güncellemez.
 Yükseltmek için kurulum komutunu tekrar çalıştırın. Yükleyici en son sürümü seçer
@@ -374,7 +378,9 @@ ikili. `main` üzerindeki değişiklikler, bunları içeren bir sürümden sonra
 
 Belirli bir sürümü yüklemek için aşağıdaki örnek etiketi değiştirin:
 
+```
 sudo env CASPIAN_VERSION=v0.3.0 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
+```
 
 
 <a id="forgotten-panel-password"></a>
@@ -397,9 +403,11 @@ PowerShell penceresi. Caspian'ı yeniden yüklemek şifrenizi sıfırlamaz.
 Her sürüm bir `SHA256SUMS` dosyası taşır. Yükleyici bunu sizin için kontrol eder ve
 bağımsız olarak kontrol edebilirsiniz:
 
-kıvrılma -fsSLO https://github.com/Iman/caspian/releases/latest/download/caspian-linux-arm64
-kıvrılma -fsSLO https://github.com/Iman/caspian/releases/latest/download/SHA256SUMS
-sha256sum -c SHA256SUMS --yoksay-eksik
+```
+curl -fsSLO https://github.com/Iman/caspian/releases/latest/download/caspian-linux-arm64
+curl -fsSLO https://github.com/Iman/caspian/releases/latest/download/SHA256SUMS
+sha256sum -c SHA256SUMS --ignore-missing
+```
 
 Bu neyi kanıtlar ve neyi kanıtlamaz: sahip olduğunuz dosyanın dosya olduğunu kanıtlar
 yayın yayınlandı. Bu sürümü kimin oluşturduğunu kanıtlamaz. İkili dosyalar
@@ -413,10 +421,12 @@ bağımsız olarak tekrarlanamasa bile okunabilir.
 Otomatik rota hakkında hiçbir şeye gerek yoktur. Kaynaktan inşa etmek için Go'ya ihtiyaç var
 1.27 veya üstü ve işlev açısından ikili özdeşlik verir.
 
-git klonu https://github.com/Iman/caspian.git
-CD Caspian
-git build -trimpath -o caspian ./cmd/caspian
+```
+git clone https://github.com/Iman/caspian.git
+cd caspian
+go build -trimpath -o caspian ./cmd/caspian
 sudo CASPIAN_LOCAL_BINARY="$PWD/caspian" bash install.sh
+```
 
 `CASPIAN_LOCAL_BINARY`, yükleyiciye yeni oluşturduğunuz dosyayı kullanmasını söyler.
 birini indirmektense. Yükleyicinin hizmeti oluşturmak için yaptığı diğer her şey
@@ -424,8 +434,10 @@ hesap, dizinler, birimler ve bunların izinleri aynı şekilde gerçekleşir.
 
 Başka bir makineden Pi için çapraz derleme:
 
+```
 GOOS=linux GOARCH=arm64 go build -trimpath -o caspian-linux-arm64 ./cmd/caspian
 GOOS=linux GOARCH=arm GOARM=6 go build -trimpath -o caspian-linux-arm ./cmd/caspian
+```
 
 32 bit yapıdaki `GOARM=6` isteğe bağlı değildir. Hem `armv6l` hem de `armv7l`
 makineler aynı `arm` yapısını kurar, böylece bir ARMv7 yapısı her Pi 1'i bozar,
@@ -435,7 +447,9 @@ Mimarlık.
 
 Bir yapıya güvenmeden önce kapıyı çalıştırın:
 
-bash betikleri/gate.sh
+```
+bash scripts/gate.sh
+```
 
 Paket başına formatlama, veterinerlik ve yarış dedektörü ile tüm paketi çalıştırır.
 kapsama katları, altın regresyon katmanı, gizlilik taraması ve duman
@@ -455,4 +469,4 @@ SNI kimlik sahtekarlığı kredileri: Windows x64'te WinDivert (LGPL-3.0) ile [p
 Caspian kılavuzları: [kurulum ve desteklenen protokoller](https://github.com/Iman/caspian/wiki/Home.tr) · [DPI'yı aşmak için SNI sahtekarlığı: kurulum ve sınırlar](https://github.com/Iman/caspian/wiki/SNI-Spoofing.tr).
 
 
-<!-- English-source-sha256: 67308c315492fdcc6d925967cdb4c65b9ae2005a816d297c4d1e02b6fc90d76e -->
+<!-- English-source-sha256: 66cf888903eb7cfb6fa5eb189f4e061d1f2a7ede47d04eaa6130df064bf23e3b -->

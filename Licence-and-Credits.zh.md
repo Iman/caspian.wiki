@@ -30,7 +30,7 @@ AGPL-3.0-or-later，第 7 条下有三个附加条款。所有三个条款均属
 目的包括商业目的。你不可以做的就是筹集资金
 作者姓名。
 
-选择 AGPL 而不是 GPL，是因为本程序通常作为供他人连接的服务运行，第 13 条弥补了普通 GPL 留下的缺口。不能使用宽松许可证，因为二进制文件静态链接了 GPL-3.0-or-later 代码：`github.com/enfein/mieru`, `github.com/metacubex/mihomo`, `github.com/sagernet/sing`、`github.com/sagernet/sing-quic` 和 `github.com/anytls/sing-anytls`。因此组合作品必须采用 GPL 系列条款，不能使用 MIT 或 Apache-2.0。新的方式和格式包含在 v0.3.0 中。
+选择 AGPL 而不是 GPL，是因为本程序通常作为供他人连接的服务运行，第 13 条弥补了普通 GPL 留下的缺口。不能使用宽松许可证，因为二进制文件静态链接了 GPL-3.0 代码：`github.com/enfein/mieru`, `github.com/metacubex/mihomo`, `github.com/sagernet/sing`、`github.com/sagernet/sing-quic` 和 `github.com/anytls/sing-anytls`。因此组合作品必须采用 GPL 系列条款，不能使用 MIT 或 Apache-2.0。新的方式和格式包含在 v0.3.0 中。
 
 <a id="built-on"></a>
 ## 建立在
@@ -46,8 +46,10 @@ xray-core，共享链接解析器是 XTLS 的。两个项目都不认可这一�
 | [REALITY](https://github.com/xtls/reality) | MPL-2.0 | TLS迷彩运输机 |
 | [uTLS](https://github.com/refraction-networking/utls) | BSD-3-Clause | TLS 指纹模仿 |
 | [quic-go](https://github.com/apernet/quic-go) | MIT | QUIC 堆栈 Hysteria2 运行于 |
-| [sing](https://github.com/sagernet/sing), [sing-quic](https://github.com/sagernet/sing-quic), [sing-anytls](https://github.com/anytls/sing-anytls) | GPL-3.0-or-later | TUIC v5 和 AnyTLS，以及本项目采用 copyleft 的原因 |
+| [sing](https://github.com/sagernet/sing), [sing-quic](https://github.com/sagernet/sing-quic), [sing-anytls](https://github.com/anytls/sing-anytls) | GPL-3.0-or-later | TUIC v5、Hysteria 1 和 AnyTLS，以及本项目采用 copyleft 的原因 |
 | [amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go) | MIT | AmneziaWG |
+| [wireguard-go](https://github.com/WireGuard/wireguard-go) | MIT | WireGuard |
+| [Go](https://go.dev/) | BSD-3-Clause | 程序内的 Go 运行时和标准库 |
 | [quic-go (sagernet)](https://github.com/SagerNet/quic-go) | MIT | TUIC 所用的 QUIC 协议栈 |
 | [mieru](https://github.com/enfein/mieru) | GPL-3.0-or-later | Mieru |
 | [mihomo](https://github.com/MetaCubeX/mihomo) | GPL-3.0 | ShadowsocksR |
@@ -60,7 +62,7 @@ xray-core，共享链接解析器是 XTLS 的。两个项目都不认可这一�
 | [miekg/dns](https://github.com/miekg/dns) | BSD-3-Clause | DNS 消息处理 |
 | [gorilla/websocket](https://github.com/gorilla/websocket) | BSD-2-Clause | WebSocket 传输 |
 | [Wintun](https://www.wintun.net/) | Wintun 预构建二进制文件许可证 | Windows 上签名的 `wintun.dll` 隧道驱动程序 |
-| [.NET 运行时和 Windows 窗体](https://github.com/dotnet/runtime) | MIT | 独立的 Windows 帮助程序和托盘应用程序运行时 |
+| [.NET 运行时和 Windows 窗体](https://github.com/dotnet/runtime) | MIT；部分文件适用 .NET Library License | 独立的 Windows 帮助程序和托盘应用程序运行时 |
 | `System.ServiceProcess.ServiceController` | MIT | 来自 `CaspianControl.exe` 的 Windows 服务控制 |
 
 Windows 安装包括 `wintun.dll`。 SNI 版本还包括 Windows x64 上的 WinDivert。
@@ -72,8 +74,7 @@ Caspian 分发官方签名的 Wintun 0.14.1 二进制文件，未进行任何更
 `caspian-tethering.exe` 和 `CaspianControl.exe` 是独立的 .NET
 程序。它们的 .NET 组件位于可执行文件内，而不是旁边
 它们作为额外的 DLL。 .NET 许可证和声明位于 `third_party/dotnet/` 中。
-Windows SDK 参考包是构建输入，不随
-凯斯宾。
+Mobile Hotspot 辅助程序 `caspian-tethering.exe` 随 Caspian 一起安装，其中包含来自 Windows SDK 投影的 `Microsoft.Windows.SDK.NET.dll` 和 `WinRT.Runtime.dll`。Microsoft 对这些文件的条款允许将它们作为程序的一部分再分发。
 
 还需要
 
@@ -117,7 +118,7 @@ Caspian 还感谢这些项目的作者和贡献者的想法和实施比较，这
 
 Caspian指南：[设置和支持的协议](https://github.com/Iman/caspian/wiki/Home.zh)·[用于 DPI 规避的 SNI 欺骗：设置和限制](https://github.com/Iman/caspian/wiki/SNI-Spoofing.zh)。
 
-[WinDivert — 巴兹尔 (basil00)](https://github.com/basil00/WinDivert/tree/v2.2.2)：Windows x64、LGPL-3.0。
+[WinDivert，巴兹尔 (basil00)](https://github.com/basil00/WinDivert/tree/v2.2.2)：Windows x64、LGPL-3.0。
 
 
-<!-- English-source-sha256: 9123ae50ce3737cbbe87b814746d9da2e3ea1e9c120071c6025e7af2f7baa43b -->
+<!-- English-source-sha256: d3a47b6fef2aa3d7874f3899d58adc0e943572d8c9c51d5ca85be930ef518ded -->

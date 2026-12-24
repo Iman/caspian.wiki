@@ -331,11 +331,7 @@ XHTTP 的存在看起来就像普通的 Web 流量一样，用于检查
 `TestTheProofRejectsARequestThatDidNotGoThroughTheTunnel` 是什么让这些
 控制证据而不是意图。
 
-仔细阅读每一行。除 Hysteria2 之外的每一行都通过原始 TCP 运行。无行驱动器
-REALITY，其服务器端需要一个真正的握手目标。 Shadowsocks 是
-仅限 aes-256-gcm，因为 2022 密码采用不同的代码路径。每一行
-携带 TCP 请求，UDP 关联关闭。一切都在环回，所以
-没有捕获任何退出 IP，也不能捕获任何退出 IP。
+请严格按字面理解每一行。每一行只覆盖其列中写明的传输方式和安全层。没有任何一行测试 REALITY，因为它的服务器端需要一个真实的握手目标。Shadowsocks 只测试了 aes-256-gcm，因为 2022 系列加密算法走另一条代码路径。从 VLESS 到 Hysteria2 的六行只传输一个 TCP 请求，UDP associate 处于关闭状态。全部测试都在本机回环上进行，因此没有记录、也无法记录出口 IP。
 
 最后四行是新增的，与上一段的说明不同。TUIC、WireGuard 和 AmneziaWG 通过 UDP 到达服务器，四种方式也都用 UDP 数据报测试过。TUIC 和 AnyTLS 的测试服务器用各自的库搭建，而不是 xray-core。
 
@@ -426,9 +422,11 @@ TLS。通过 WebSocket 与 `security=none` 进行 VLESS 链接，仅此而已
 拒绝用纸覆盖。两个配置指向服务器自己的地址
 同时在其前面携带 CDN 的 TLS 名称。引擎报告：
 
-传输/互联网/httpupgrade：无法拨打请求...
-tls：无法验证证书：x509：证书的有效期为
-      <the apex>, not <the cdn subdomain>
+```
+transport/internet/httpupgrade: failed to dial request ...
+  tls: failed to verify certificate: x509: certificate is valid for
+  <the apex>, not <the cdn subdomain>
+```
 
 该证书与所要求的姓名确实不符，并且
 拒绝是你想要的行为。接受它意味着隧道可以
@@ -438,8 +436,10 @@ tls：无法验证证书：x509：证书的有效期为
 需要。共享链接带有两个人们认为必须匹配的名称
 不是：
 
-sni 名称 TLS 验证证书所依据的
-host 服务器路由请求的名称，HTTP 标头
+```
+sni   the name TLS validates the certificate against
+host  the name the server routes the request on, an HTTP header
+```
 
 失败的链接在两者中都带有 CDN 的名称。通过有效的 CDN，
 因为 CDN 拥有它的证书。直指原点吧
@@ -447,7 +447,9 @@ host 服务器路由请求的名称，HTTP 标头
 证书实际携带的名称，并将 `host` 保留为证书的名称
 服务器路由：
 
-sni=example.com 主机=cdn.example.com
+```
+sni=example.com          host=cdn.example.com
+```
 
 测量日期：2026 年 8 月 30 日。由于证书错误而失败的两个链接
 在那一项更改之后，上面两者都连接了。退出地址捕获自
@@ -478,4 +480,4 @@ sni=example.com 主机=cdn.example.com
 Caspian指南：[设置和支持的协议](https://github.com/Iman/caspian/wiki/Home.zh)·[用于 DPI 规避的 SNI 欺骗：设置和限制](https://github.com/Iman/caspian/wiki/SNI-Spoofing.zh)。
 
 
-<!-- English-source-sha256: eefe15ddd656c74e3380f8cd2b4c64d5113ed88a8307be770721a6989f8f3b77 -->
+<!-- English-source-sha256: 5733355af3ab7936493ea5cf33e5354889499939f0d24fbb108c3982a6de291f -->

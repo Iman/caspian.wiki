@@ -11,7 +11,7 @@
 
 
 
-[ويكي قزوين](https://github.com/Iman/caspian/wiki/Home.ar)
+[ويكي Caspian](https://github.com/Iman/caspian/wiki/Home.ar)
 
 > يأتي هذا الدليل من ملف README الموجود. تحتفظ قياساتها بتواريخها الأصلية. لا يُبلغ نقل التوثيق هذا عن تشغيل اختباري جديد.
 > [English](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.md) | [فارسی](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.fa.md) | [Русский](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.ru.md) | [中文](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.zh.md)
@@ -22,7 +22,7 @@
 AGPL-3.0-or-later، مع ثلاثة شروط إضافية بموجب القسم 7. الثلاثة جميعها من
 يسمح القسم 7 اللطيف ولا شيء يقيد ما يمكنك فعله بالبرنامج:
 الحفاظ على إشعار حقوق الطبع والنشر، وهذا الإسناد وإشارة واضحة إلى
-مشروع قزوين في أي واجهة مستخدم؛ ضع علامة على الإصدار الخاص بك على أنه تم تغييره إذا كنت
+مشروع Caspian في أي واجهة مستخدم؛ ضع علامة على الإصدار الخاص بك على أنه تم تغييره إذا كنت
 تعديله؛ ولا تستخدم أسماء المؤلفين أو المشروع للدعاية،
 والتي تتضمن التماس التبرعات أو الرعاية أو المنح بهذه الأسماء. ال
 النص الكامل موجود في [`LICENSE`](https://github.com/Iman/caspian/blob/main/LICENSE) والمصطلحات موجودة في [`NOTICE`](https://github.com/Iman/caspian/blob/main/NOTICE).
@@ -32,7 +32,7 @@ AGPL-3.0-or-later، مع ثلاثة شروط إضافية بموجب القسم 
 غرض بما في ذلك غرض تجاري. ما لا يجوز لك فعله هو جمع الأموال في
 اسم المؤلفين.
 
-اختيرت AGPL لا GPL لأن هذا البرنامج يُشغَّل عادةً خدمةً يتصل بها آخرون، والقسم 13 يسد الثغرة التي تتركها GPL العادية. ولا يمكن استخدام ترخيص متساهل لأن الملف التنفيذي يربط ربطًا ثابتًا شيفرة GPL-3.0-or-later: `github.com/enfein/mieru`, `github.com/metacubex/mihomo`, `github.com/sagernet/sing` و`github.com/sagernet/sing-quic` و`github.com/anytls/sing-anytls`. لذلك يجب أن يكون العمل المدمج بشروط عائلة GPL، ولا تتاح له MIT أو Apache-2.0. الطرق والصيغ الجديدة موجودة في الإصدار v0.3.0.
+اختيرت AGPL لا GPL لأن هذا البرنامج يُشغَّل عادةً خدمةً يتصل بها آخرون، والقسم 13 يسد الثغرة التي تتركها GPL العادية. ولا يمكن استخدام ترخيص متساهل لأن الملف التنفيذي يربط ربطًا ثابتًا شيفرة GPL-3.0: `github.com/enfein/mieru`, `github.com/metacubex/mihomo`, `github.com/sagernet/sing` و`github.com/sagernet/sing-quic` و`github.com/anytls/sing-anytls`. لذلك يجب أن يكون العمل المدمج بشروط عائلة GPL، ولا تتاح له MIT أو Apache-2.0. الطرق والصيغ الجديدة موجودة في الإصدار v0.3.0.
 
 <a id="built-on"></a>
 ## بنيت على
@@ -48,8 +48,10 @@ xray-core، ومحلل ارتباط المشاركة هو XTLS. ولا يؤيد 
 | [REALITY](https://github.com/xtls/reality) | MPL-2.0 | نقل التمويه TLS |
 | [uTLS](https://github.com/refraction-networking/utls) | BSD-3-Clause | تقليد بصمة TLS |
 | [quic-go](https://github.com/apernet/quic-go) | MIT | يتم تشغيل مكدس QUIC Hysteria2 |
-| [sing](https://github.com/sagernet/sing), [sing-quic](https://github.com/sagernet/sing-quic), [sing-anytls](https://github.com/anytls/sing-anytls) | GPL-3.0-or-later | TUIC v5 وAnyTLS، وسبب كون هذا المشروع copyleft |
+| [sing](https://github.com/sagernet/sing), [sing-quic](https://github.com/sagernet/sing-quic), [sing-anytls](https://github.com/anytls/sing-anytls) | GPL-3.0-or-later | TUIC v5 وHysteria 1 وAnyTLS، وسبب كون هذا المشروع copyleft |
 | [amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go) | MIT | AmneziaWG |
+| [wireguard-go](https://github.com/WireGuard/wireguard-go) | MIT | WireGuard |
+| [Go](https://go.dev/) | BSD-3-Clause | بيئة تشغيل Go ومكتبتها القياسية داخل البرنامج |
 | [quic-go (sagernet)](https://github.com/SagerNet/quic-go) | MIT | مكدس QUIC الذي يعمل عليه TUIC |
 | [mieru](https://github.com/enfein/mieru) | GPL-3.0-or-later | Mieru |
 | [mihomo](https://github.com/MetaCubeX/mihomo) | GPL-3.0 | ShadowsocksR |
@@ -62,7 +64,7 @@ xray-core، ومحلل ارتباط المشاركة هو XTLS. ولا يؤيد 
 | [miekg/dns](https://github.com/miekg/dns) | BSD-3-Clause | التعامل مع رسائل DNS |
 | [gorilla/websocket](https://github.com/gorilla/websocket) | BSD-2-Clause | النقل WebSocket |
 | [Wintun](https://www.wintun.net/) | ترخيص Wintun للثنائيات المُصممة مسبقًا | برنامج تشغيل النفق `wintun.dll` الموقع على نظام التشغيل Windows |
-| [وقت تشغيل .NET ونماذج Windows](https://github.com/dotnet/runtime) | MIT | مساعد Windows المستقل ووقت تشغيل تطبيق الدرج |
+| [وقت تشغيل .NET ونماذج Windows](https://github.com/dotnet/runtime) | MIT؛ بعض الملفات .NET Library License | مساعد Windows المستقل ووقت تشغيل تطبيق الدرج |
 | `System.ServiceProcess.ServiceController` | MIT | التحكم في خدمة Windows من `CaspianControl.exe` |
 
 يتضمن تثبيت Windows `wintun.dll`. يتضمن إصدار SNI أيضًا WinDivert على نظام التشغيل Windows x64.
@@ -74,8 +76,7 @@ xray-core، ومحلل ارتباط المشاركة هو XTLS. ولا يؤيد 
 `caspian-tethering.exe` و`CaspianControl.exe` هما .NET مستقلان بذاتهما
 البرامج. مكونات .NET الخاصة بهم موجودة داخل الملفات القابلة للتنفيذ، وليس بجانبها
 لهم كمكتبات DLL إضافية. ترخيص .NET والإشعارات موجودة في `third_party/dotnet/`.
-تعد الحزمة المرجعية لـ Windows SDK عبارة عن إدخال بناء ولم يتم تثبيتها معها
-قزوين.
+يُثبَّت البرنامج المساعد لـ Mobile Hotspot، وهو `caspian-tethering.exe`، مع Caspian ويحتوي على `Microsoft.Windows.SDK.NET.dll` و`WinRT.Runtime.dll` من إسقاط Windows SDK. تسمح شروط Microsoft لهذه الملفات بإعادة توزيعها كجزء من برنامج.
 
 كما أنها تحتاج إلى `hostapd` و`dnsmasq` و`nftables` و`iw` و`iproute2` على
 آلة. يتم تشغيل هذه البرامج كبرامج منفصلة بدلاً من ربطها ببعضها البعض
@@ -111,9 +112,9 @@ xray-core، ومحلل ارتباط المشاركة هو XTLS. ولا يؤيد 
 
 أدلة Caspian: [الإعداد والبروتوكولات المدعومة](https://github.com/Iman/caspian/wiki/Home.ar) · [انتحال SNI للتحايل على DPI: الإعداد والحدود](https://github.com/Iman/caspian/wiki/SNI-Spoofing.ar).
 
-[WinDivert — باسل (basil00)](https://github.com/basil00/WinDivert/tree/v2.2.2): نظام التشغيل Windows x64، LGPL-3.0.
+[WinDivert، باسل (basil00)](https://github.com/basil00/WinDivert/tree/v2.2.2): نظام التشغيل Windows x64، LGPL-3.0.
 
 </div>
 
 
-<!-- English-source-sha256: 9123ae50ce3737cbbe87b814746d9da2e3ea1e9c120071c6025e7af2f7baa43b -->
+<!-- English-source-sha256: d3a47b6fef2aa3d7874f3899d58adc0e943572d8c9c51d5ca85be930ef518ded -->

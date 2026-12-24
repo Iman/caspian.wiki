@@ -32,7 +32,7 @@ AGPL کے تحت سافٹ ویئر کو چلائیں، مطالعہ کریں، �
 ایک تجارتی مقصد سمیت۔ آپ جو کچھ نہیں کر سکتے وہ ہے میں رقم جمع کرنا
 مصنفین کے نام.
 
-GPL کے بجائے AGPL اس لیے ہے کہ یہ پروگرام عموماً ایسی سروس کے طور پر چلتا ہے جس سے دوسرے لوگ جڑتے ہیں، اور دفعہ 13 سادہ GPL کا چھوڑا ہوا خلا بند کرتی ہے۔ نرم لائسنس ممکن نہیں کیونکہ بائنری GPL-3.0-or-later کوڈ کو statically لنک کرتی ہے: `github.com/enfein/mieru`, `github.com/metacubex/mihomo`, `github.com/sagernet/sing`، `github.com/sagernet/sing-quic` اور `github.com/anytls/sing-anytls`۔ اس لیے مشترکہ کام GPL خاندان کی شرائط پر ہونا چاہیے، اور MIT یا Apache-2.0 اس کے لیے دستیاب نہیں۔ نئے طریقے اور فارمیٹ v0.3.0 میں ہیں۔
+GPL کے بجائے AGPL اس لیے ہے کہ یہ پروگرام عموماً ایسی سروس کے طور پر چلتا ہے جس سے دوسرے لوگ جڑتے ہیں، اور دفعہ 13 سادہ GPL کا چھوڑا ہوا خلا بند کرتی ہے۔ نرم لائسنس ممکن نہیں کیونکہ بائنری GPL-3.0 کوڈ کو statically لنک کرتی ہے: `github.com/enfein/mieru`, `github.com/metacubex/mihomo`, `github.com/sagernet/sing`، `github.com/sagernet/sing-quic` اور `github.com/anytls/sing-anytls`۔ اس لیے مشترکہ کام GPL خاندان کی شرائط پر ہونا چاہیے، اور MIT یا Apache-2.0 اس کے لیے دستیاب نہیں۔ نئے طریقے اور فارمیٹ v0.3.0 میں ہیں۔
 
 <a id="built-on"></a>
 ## پر بنایا گیا۔
@@ -48,8 +48,10 @@ xray-core، اور شیئر لنک پارسر XTLS کا ہے۔ کوئی بھی �
 | [REALITY](https://github.com/xtls/reality) | MPL-2.0 | TLS کیموفلاج ٹرانسپورٹ |
 | [uTLS](https://github.com/refraction-networking/utls) | BSD-3-Clause | TLS فنگر پرنٹ کی نقل |
 | [quic-go](https://github.com/apernet/quic-go) | MIT | QUIC اسٹیک Hysteria2 چلتا ہے۔ |
-| [sing](https://github.com/sagernet/sing), [sing-quic](https://github.com/sagernet/sing-quic), [sing-anytls](https://github.com/anytls/sing-anytls) | GPL-3.0-or-later | TUIC v5 اور AnyTLS، اور اس منصوبے کے copyleft ہونے کی وجہ |
+| [sing](https://github.com/sagernet/sing), [sing-quic](https://github.com/sagernet/sing-quic), [sing-anytls](https://github.com/anytls/sing-anytls) | GPL-3.0-or-later | TUIC v5، Hysteria 1 اور AnyTLS، اور اس منصوبے کے copyleft ہونے کی وجہ |
 | [amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go) | MIT | AmneziaWG |
+| [wireguard-go](https://github.com/WireGuard/wireguard-go) | MIT | WireGuard |
+| [Go](https://go.dev/) | BSD-3-Clause | پروگرام کے اندر Go رن ٹائم اور معیاری لائبریری |
 | [quic-go (sagernet)](https://github.com/SagerNet/quic-go) | MIT | وہ QUIC اسٹیک جس پر TUIC چلتا ہے |
 | [mieru](https://github.com/enfein/mieru) | GPL-3.0-or-later | Mieru |
 | [mihomo](https://github.com/MetaCubeX/mihomo) | GPL-3.0 | ShadowsocksR |
@@ -62,7 +64,7 @@ xray-core، اور شیئر لنک پارسر XTLS کا ہے۔ کوئی بھی �
 | [miekg/dns](https://github.com/miekg/dns) | BSD-3-Clause | ڈی این ایس میسج ہینڈلنگ |
 | [gorilla/websocket](https://github.com/gorilla/websocket) | BSD-2-Clause | ویب ساکٹ ٹرانسپورٹ |
 | [Wintun](https://www.wintun.net/) | ونٹن پری بلٹ بائنریز لائسنس | ونڈوز پر دستخط شدہ `wintun.dll` ٹنل ڈرائیور |
-| [.NET رن ٹائم اور ونڈوز فارمز](https://github.com/dotnet/runtime) | MIT | خود ساختہ ونڈوز مددگار اور ٹرے ایپ رن ٹائم |
+| [.NET رن ٹائم اور ونڈوز فارمز](https://github.com/dotnet/runtime) | MIT؛ کچھ فائلیں .NET Library License | خود ساختہ ونڈوز مددگار اور ٹرے ایپ رن ٹائم |
 | `System.ServiceProcess.ServiceController` | MIT | `CaspianControl.exe` سے ونڈوز سروس کنٹرول |
 
 ونڈوز انسٹالیشن میں `wintun.dll` شامل ہے۔ SNI کی تعمیر میں Windows x64 پر WinDivert بھی شامل ہے۔
@@ -74,8 +76,7 @@ Caspian سرکاری دستخط شدہ Wintun 0.14.1 بائنری کو بغیر 
 `caspian-tethering.exe` اور `CaspianControl.exe` خود موجود ہیں .NET
 پروگرام ان کے .NET اجزاء قابل عمل فائلوں کے اندر ہیں، ساتھ میں نہیں۔
 انہیں اضافی DLLs کے طور پر۔ .NET لائسنس اور نوٹسز `third_party/dotnet/` میں ہیں۔
-Windows SDK حوالہ پیکج ایک تعمیراتی ان پٹ ہے اور اس کے ساتھ انسٹال نہیں ہے۔
-Caspian
+Mobile Hotspot مددگار پروگرام `caspian-tethering.exe` کو Caspian کے ساتھ انسٹال کیا جاتا ہے اور اس میں Windows SDK projection کی `Microsoft.Windows.SDK.NET.dll` اور `WinRT.Runtime.dll` شامل ہیں۔ ان فائلوں کے لیے Microsoft کی شرائط انہیں کسی پروگرام کے حصے کے طور پر دوبارہ تقسیم کرنے کی اجازت دیتی ہیں۔
 
 اسے `hostapd`، `dnsmasq`، `nftables`، `iw` اور `iproute2` کی بھی ضرورت ہے
 مشین وہ منسلک ہونے کے بجائے الگ الگ پروگراموں کے طور پر چلتے ہیں، لہذا ان کا
@@ -111,9 +112,9 @@ Caspian ان منصوبوں کے مصنفین اور تعاون کنندگان �
 
 Caspian گائیڈز: [سیٹ اپ اور معاون پروٹوکول](https://github.com/Iman/caspian/wiki/Home.ur) · [ڈی پی آئی کو روکنے کے لیے SNI کی جعل سازی: سیٹ اپ اور حدود](https://github.com/Iman/caspian/wiki/SNI-Spoofing.ur)۔
 
-[WinDivert — تلسی (basil00)](https://github.com/basil00/WinDivert/tree/v2.2.2): Windows x64, LGPL-3.0۔
+[WinDivert، تلسی (basil00)](https://github.com/basil00/WinDivert/tree/v2.2.2): Windows x64, LGPL-3.0۔
 
 </div>
 
 
-<!-- English-source-sha256: 9123ae50ce3737cbbe87b814746d9da2e3ea1e9c120071c6025e7af2f7baa43b -->
+<!-- English-source-sha256: d3a47b6fef2aa3d7874f3899d58adc0e943572d8c9c51d5ca85be930ef518ded -->

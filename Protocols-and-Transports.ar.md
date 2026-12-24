@@ -11,7 +11,7 @@
 
 
 
-[ويكي قزوين](https://github.com/Iman/caspian/wiki/Home.ar)
+[ويكي Caspian](https://github.com/Iman/caspian/wiki/Home.ar)
 
 > يأتي هذا الدليل من ملف README الموجود. تحتفظ قياساتها بتواريخها الأصلية. لا يُبلغ نقل التوثيق هذا عن تشغيل اختباري جديد.
 > [English](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.md) | [فارسی](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.fa.md) | [Русский](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.ru.md) | [中文](https://github.com/Iman/caspian/blob/108567a6a529be05b577ee68b65b48790f07e43d/README.zh.md)
@@ -334,11 +334,7 @@ Origin، ويتم إعطاؤه اسم `.invalid` ومنفذ الشرك. الاس
 `TestTheProofRejectsARequestThatDidNotGoThroughTheTunnel` هي التي تصنع تلك الأشياء
 تسيطر على الأدلة بدلا من النية.
 
-اقرأ كل صف بشكل ضيق. كل صف ما عدا Hysteria2 يعمل على TCP الخام. لا يوجد صف محركات الأقراص
-REALITY، الذي يحتاج جانب الخادم الخاص به إلى هدف مصافحة حقيقي. Shadowsocks هو
-aes-256-gcm فقط، لأن شفرات 2022 تأخذ مسارًا برمجيًا مختلفًا. كل صف
-يحمل طلب TCP، ويتم إيقاف تشغيل UDP Associate. كل شيء على الاسترجاع، لذلك
-لم يتم القبض على أي خروج IP ولا شيء يمكن أن يكون.
+اقرأ كل صف في حدوده فقط. لا يغطي الصف إلا النقل والأمان المذكورين في أعمدته. لا يوجد صف يختبر REALITY، لأن جانب الخادم فيه يحتاج إلى هدف مصافحة حقيقي. اختُبر Shadowsocks مع aes-256-gcm فقط، لأن شفرات 2022 تسلك مسارًا آخر في الشيفرة. الصفوف الستة من VLESS إلى Hysteria2 تحمل طلب TCP فقط، ويكون UDP associate فيها متوقفًا. كل شيء يجري على loopback، لذلك لا يُسجَّل عنوان IP للخروج ولا يمكن تسجيله.
 
 الصفوف الأربعة الأخيرة أحدث وتختلف عن الفقرة أعلاه. تصل TUIC وWireGuard وAmneziaWG إلى الخادم عبر UDP، وقد اختُبرت الأربعة أيضًا بحزم UDP. تُختبر TUIC وAnyTLS على خوادم مبنية من مكتباتها الخاصة لا من xray-core.
 
@@ -429,9 +425,11 @@ Guard، وقد تمت مشاهدته وهو يفشل في مواجهة هذا ا
 يرفض الورق. أشار تكوينان إلى عنوان الخادم الخاص
 بينما يحمل اسم TLS الخاص بـ CDN أمامه. أفاد المحرك:
 
-النقل/الإنترنت/httpupgrade: فشل في طلب الطلب ...
-Tls: فشل في التحقق من الشهادة: x509: الشهادة صالحة لـ
-      <the apex>, not <the cdn subdomain>
+```
+transport/internet/httpupgrade: failed to dial request ...
+  tls: failed to verify certificate: x509: certificate is valid for
+  <the apex>, not <the cdn subdomain>
+```
 
 هذه شهادة لا تتطابق حقًا مع الاسم المطلوب، و
 رفض ذلك هو السلوك الذي تريده. قبول ذلك يعني أن النفق يمكن أن يفعل ذلك
@@ -441,8 +439,10 @@ Tls: فشل في التحقق من الشهادة: x509: الشهادة صالح
 مطلوب. يحمل رابط المشاركة اسمين يفترض الأشخاص أن عليهما مطابقتهما والقيام به
 ليس:
 
-sni اسم TLS يتحقق من صحة الشهادة مقابل
-استضافة الاسم الذي يوجه الخادم الطلب عليه، وهو رأس HTTP
+```
+sni   the name TLS validates the certificate against
+host  the name the server routes the request on, an HTTP header
+```
 
 الروابط الفاشلة تحمل اسم CDN في كليهما. من خلال CDN الذي يعمل،
 لأن CDN يحمل شهادة لذلك. وأشار مباشرة إلى الأصل ذلك
@@ -450,7 +450,9 @@ sni اسم TLS يتحقق من صحة الشهادة مقابل
 الاسم الذي تحمله الشهادة بالفعل، واترك `host` كاسم
 مسارات الخادم على:
 
-sni=example.com host=cdn.example.com
+```
+sni=example.com          host=cdn.example.com
+```
 
 تم القياس بتاريخ 30-08-2026. رابطان فشلا بسبب خطأ في الشهادة
 فوق كل من متصل بعد ذلك تغيير واحد. تم التقاط عناوين الخروج من
@@ -483,4 +485,4 @@ sni=example.com host=cdn.example.com
 </div>
 
 
-<!-- English-source-sha256: eefe15ddd656c74e3380f8cd2b4c64d5113ed88a8307be770721a6989f8f3b77 -->
+<!-- English-source-sha256: 5733355af3ab7936493ea5cf33e5354889499939f0d24fbb108c3982a6de291f -->

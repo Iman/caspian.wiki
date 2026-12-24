@@ -30,7 +30,7 @@ AGPL kapsamındaki yazılımı herhangi bir amaçla çalıştırın, inceleyin, 
 Ticari bir amacı da içeren bir amaç. Yapamayacağınız şey para toplamaktır
 yazarların adı.
 
-GPL yerine AGPL seçilmiştir, çünkü bu program genellikle başkalarının bağlandığı bir hizmet olarak çalıştırılır ve 13. bölüm yalın GPL'in bıraktığı boşluğu kapatır. Serbest bir lisans kullanılamaz, çünkü ikili dosya GPL-3.0-or-later kodunu statik olarak bağlar: `github.com/enfein/mieru`, `github.com/metacubex/mihomo`, `github.com/sagernet/sing`, `github.com/sagernet/sing-quic` ve `github.com/anytls/sing-anytls`. Bu yüzden birleşik eser GPL ailesi koşullarında olmalıdır; MIT veya Apache-2.0 kullanılamaz. Yeni yöntemler ve biçimler v0.3.0 sürümündedir.
+GPL yerine AGPL seçilmiştir, çünkü bu program genellikle başkalarının bağlandığı bir hizmet olarak çalıştırılır ve 13. bölüm yalın GPL'in bıraktığı boşluğu kapatır. Serbest bir lisans kullanılamaz, çünkü ikili dosya GPL-3.0 kodunu statik olarak bağlar: `github.com/enfein/mieru`, `github.com/metacubex/mihomo`, `github.com/sagernet/sing`, `github.com/sagernet/sing-quic` ve `github.com/anytls/sing-anytls`. Bu yüzden birleşik eser GPL ailesi koşullarında olmalıdır; MIT veya Apache-2.0 kullanılamaz. Yeni yöntemler ve biçimler v0.3.0 sürümündedir.
 
 <a id="built-on"></a>
 ## Üzerine inşa edildi
@@ -46,8 +46,10 @@ bir; iş kendilerine ait olduğu için kredilendirilirler.
 | [REALITY](https://github.com/xtls/reality) | MPL-2.0 | TLS kamuflaj taşımacılığı |
 | [uTLS](https://github.com/refraction-networking/utls) | BSD-3-Clause | TLS parmak izi taklidi |
 | [quic-go](https://github.com/apernet/quic-go) | MIT | QUIC yığını Hysteria2 çalışır |
-| [sing](https://github.com/sagernet/sing), [sing-quic](https://github.com/sagernet/sing-quic), [sing-anytls](https://github.com/anytls/sing-anytls) | GPL-3.0-or-later | TUIC v5 ve AnyTLS ile bu projenin copyleft olmasının nedeni |
+| [sing](https://github.com/sagernet/sing), [sing-quic](https://github.com/sagernet/sing-quic), [sing-anytls](https://github.com/anytls/sing-anytls) | GPL-3.0-or-later | TUIC v5, Hysteria 1 ve AnyTLS ile bu projenin copyleft olmasının nedeni |
 | [amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go) | MIT | AmneziaWG |
+| [wireguard-go](https://github.com/WireGuard/wireguard-go) | MIT | WireGuard |
+| [Go](https://go.dev/) | BSD-3-Clause | Programın içindeki Go çalışma zamanı ve standart kitaplığı |
 | [quic-go (sagernet)](https://github.com/SagerNet/quic-go) | MIT | TUIC'in üzerinde çalıştığı QUIC yığını |
 | [mieru](https://github.com/enfein/mieru) | GPL-3.0-or-later | Mieru |
 | [mihomo](https://github.com/MetaCubeX/mihomo) | GPL-3.0 | ShadowsocksR |
@@ -60,7 +62,7 @@ bir; iş kendilerine ait olduğu için kredilendirilirler.
 | [miekg/dns](https://github.com/miekg/dns) | BSD-3-Clause | DNS mesajı işleme |
 | [gorilla/websocket](https://github.com/gorilla/websocket) | BSD-2-Clause | WebSocket aktarımı |
 | [Wintun](https://www.wintun.net/) | Wintun Önceden Oluşturulmuş İkili Lisans | Windows'ta imzalı `wintun.dll` tünel sürücüsü |
-| [.NET çalışma zamanı ve Windows Forms](https://github.com/dotnet/runtime) | MIT | Bağımsız Windows yardımcısı ve tepsi uygulaması çalışma zamanı |
+| [.NET çalışma zamanı ve Windows Forms](https://github.com/dotnet/runtime) | MIT; bazı dosyalar .NET Library License | Bağımsız Windows yardımcısı ve tepsi uygulaması çalışma zamanı |
 | `System.ServiceProcess.ServiceController` | MIT | `CaspianControl.exe`'den Windows hizmet kontrolü |
 
 Windows kurulumu `wintun.dll`'yi içerir. SNI yapısı ayrıca Windows x64'te WinDivert'i de içerir.
@@ -72,8 +74,7 @@ Kurulum sırasında `C:\Program Files\Caspian\WINTUN-LICENSE.txt`.
 `caspian-tethering.exe` ve `CaspianControl.exe` bağımsız .NET'tir
 programlar. .NET bileşenleri yürütülebilir dosyaların içindedir, yanında değil
 bunları ekstra DLL'ler olarak kullanın. .NET lisansı ve bildirimleri `third_party/dotnet/`'de bulunmaktadır.
-Windows SDK referans paketi bir derleme girişidir ve Windows SDK ile yüklenmez.
-Caspian.
+Mobile Hotspot yardımcı programı `caspian-tethering.exe`, Caspian ile birlikte yüklenir ve Windows SDK projeksiyonundan `Microsoft.Windows.SDK.NET.dll` ile `WinRT.Runtime.dll` dosyalarını içerir. Microsoft'un bu dosyalara ilişkin koşulları, bir programın parçası olarak yeniden dağıtılmalarına izin verir.
 
 Ayrıca `hostapd`, `dnsmasq`, `nftables`, `iw` ve `iproute2`'ye de ihtiyacı vardır.
 makine. Bunlar bağlantılı olmak yerine ayrı programlar olarak çalışırlar, dolayısıyla
@@ -112,4 +113,4 @@ Caspian kılavuzları: [kurulum ve desteklenen protokoller](https://github.com/I
 [WinDivert — Fesleğen (fesleğen00)](https://github.com/basil00/WinDivert/tree/v2.2.2): Windows x64, LGPL-3.0.
 
 
-<!-- English-source-sha256: 9123ae50ce3737cbbe87b814746d9da2e3ea1e9c120071c6025e7af2f7baa43b -->
+<!-- English-source-sha256: d3a47b6fef2aa3d7874f3899d58adc0e943572d8c9c51d5ca85be930ef518ded -->
