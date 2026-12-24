@@ -52,12 +52,12 @@ adların ya sızdırıldığı ya da çözümlenmeyi bıraktığı bir durum.
 
 Çoğu Intel ve AMD bilgisayar x64 yükleyicisini kullanır:
 
-- `CaspianSetup-0.3.0-windows-x64.exe`
+- `CaspianSetup-0.3.1-windows-x64.exe`
 
 Snapdragon veya başka bir ARM işlemciye sahip Windows bilgisayarlar ARM64'ü kullanır
 yükleyici:
 
-- `CaspianSetup-0.3.0-windows-arm64.exe`
+- `CaspianSetup-0.3.1-windows-arm64.exe`
 
 Bilgisayarınızın türünü bilmiyorsanız **Ayarlar**'ı açın. **Sistem**'i seçin,
 ardından **Hakkında**. **Sistem türü** satırını okuyun.
@@ -92,6 +92,17 @@ kod imzalama sertifikası. Dosyanın resmi Caspian'dan gelip gelmediğini kontro
 Devam etmeden önce sayfayı yayınlayın.
 
 ![Caspian Control on Windows](https://github.com/Iman/caspian/blob/main/docs/images/caspian-control-windows.png)
+
+<a id="silent-installation-for-administrators"></a>
+#### Yöneticiler için sessiz kurulum
+
+Bu komutu yönetici olarak, yükleyicinin bulunduğu klasörde çalıştırın. ARM64 bilgisayarda ARM64 dosya adını kullanın.
+
+```powershell
+.\CaspianSetup-0.3.1-windows-x64.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
+```
+
+Kurulum programı hiçbir soru sormaz. Yeni kurulumda kimsenin görmediği bir panel parolası oluşturulur ve Caspian Control ilk açıldığında yeni bir parola oluşturmayı önerir. Parolayı, yönetici olarak `caspian reset-password` komutunu çalıştırarak da oluşturabilirsiniz. Kayıtlı ayarları koruyan bir güncelleme panel parolasını da korur. 20 çıkış kodu, hizmetlerin kurulamadığı anlamına gelir.
 
 <a id="the-two-caspian-windows"></a>
 #### İki Caspian penceresi
@@ -245,8 +256,8 @@ kablolu bir Ethernet internet bağlantısı.
 <a id="choose-the-correct-download-1"></a>
 #### Doğru indirmeyi seçin
 
-- Intel Mac'ler `Caspian-v0.3.0-macos-amd64.dmg` kullanır.
-- Apple Silicon Mac'ler (M1 veya üstü) `Caspian-v0.3.0-macos-arm64.dmg` kullanır.
+- Intel Mac'ler `Caspian-v0.3.1-macos-amd64.dmg` kullanır.
+- Apple Silicon Mac'ler (M1 veya üstü) `Caspian-v0.3.1-macos-arm64.dmg` kullanır.
 
 Mac'in bir Apple menüsü olup olmadığını bilmiyorsanız **Apple menüsü → Bu Mac Hakkında**'yı açın.
 Intel işlemci veya Apple silikon.
@@ -254,7 +265,7 @@ Intel işlemci veya Apple silikon.
 <a id="install-and-approve-the-first-opening"></a>
 #### İlk açılışı kurun ve onaylayın
 
-v0.3.0 uygulaması geçici olarak imzalanmıştır ancak henüz bir Apple Geliştiricisi ile imzalanmamıştır
+v0.3.1 uygulaması geçici olarak imzalanmıştır ancak henüz bir Apple Geliştiricisi ile imzalanmamıştır
 Apple tarafından kimlik veya noter tasdikli. Bu nedenle Gatekeeper **“Caspian” Açılmamış** gösteriyor
 ve Apple'ın kötü amaçlı yazılım içermediğini doğrulayamadığını söylüyor. Bu bir şey değil
 uygulama çökmesi. Uyarıyı yalnızca şuradan indirilen bir dosya için geçersiz kılın:
@@ -379,7 +390,7 @@ ikili. `main` üzerindeki değişiklikler, bunları içeren bir sürümden sonra
 Belirli bir sürümü yüklemek için aşağıdaki örnek etiketi değiştirin:
 
 ```
-sudo env CASPIAN_VERSION=v0.3.0 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
+sudo env CASPIAN_VERSION=v0.3.1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
 ```
 
 
@@ -469,4 +480,4 @@ SNI kimlik sahtekarlığı kredileri: Windows x64'te WinDivert (LGPL-3.0) ile [p
 Caspian kılavuzları: [kurulum ve desteklenen protokoller](https://github.com/Iman/caspian/wiki/Home.tr) · [DPI'yı aşmak için SNI sahtekarlığı: kurulum ve sınırlar](https://github.com/Iman/caspian/wiki/SNI-Spoofing.tr).
 
 
-<!-- English-source-sha256: 66cf888903eb7cfb6fa5eb189f4e061d1f2a7ede47d04eaa6130df064bf23e3b -->
+<!-- English-source-sha256: 80a355b500e1e51d6fa69c8ef3ebd617c142a0165b53436b8f3abf7f349172ab -->

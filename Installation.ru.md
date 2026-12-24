@@ -42,11 +42,11 @@
 
 Для большинства компьютеров с процессорами Intel и AMD подходит установщик x64:
 
-- `CaspianSetup-0.3.0-windows-x64.exe`
+- `CaspianSetup-0.3.1-windows-x64.exe`
 
 Для компьютеров с Windows на процессоре Snapdragon или другом процессоре ARM нужен установщик ARM64:
 
-- `CaspianSetup-0.3.0-windows-arm64.exe`
+- `CaspianSetup-0.3.1-windows-arm64.exe`
 
 Если вы не знаете тип своего компьютера, откройте **Settings** (Параметры). Выберите **System** (Система), затем **About** (О системе). Прочитайте строку **System type** (Тип системы).
 
@@ -76,6 +76,17 @@
 Пока у установщика нет сертификата подписи кода, Windows может показывать предупреждение **Unknown publisher** (неизвестный издатель). Прежде чем продолжить, проверьте, что файл взят с официальной страницы релизов Caspian.
 
 ![Caspian Control в Windows](https://github.com/Iman/caspian/blob/main/docs/images/caspian-control-windows.png)
+
+<a id="silent-installation-for-administrators"></a>
+#### Тихая установка для администраторов
+
+Выполните эту команду с правами администратора в папке, где лежит установщик. На компьютере с ARM64 используйте имя файла для ARM64.
+
+```powershell
+.\CaspianSetup-0.3.1-windows-x64.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
+```
+
+Программа установки не задаёт вопросов. При новой установке создаётся пароль панели, который никто не видит, и при первом открытии Caspian Control предлагает создать новый. Его также можно создать командой `caspian reset-password`, выполненной от имени администратора. Обновление, сохраняющее настройки, сохраняет и пароль панели. Код выхода 20 означает, что настроить службы не удалось.
 
 <a id="the-two-caspian-windows"></a>
 #### Два окна Caspian
@@ -212,15 +223,15 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\packaging\windows\unin
 <a id="choose-the-correct-download-1"></a>
 #### Выберите нужный файл
 
-- Для Mac на Intel: `Caspian-v0.3.0-macos-amd64.dmg`.
-- Для Mac на Apple Silicon (M1 или новее): `Caspian-v0.3.0-macos-arm64.dmg`.
+- Для Mac на Intel: `Caspian-v0.3.1-macos-amd64.dmg`.
+- Для Mac на Apple Silicon (M1 или новее): `Caspian-v0.3.1-macos-arm64.dmg`.
 
 Если вы не знаете, какой в вашем Mac процессор, Intel или Apple silicon, откройте **Apple menu → About This Mac** (меню Apple → Об этом Mac).
 
 <a id="install-and-approve-the-first-opening"></a>
 #### Установка и разрешение первого запуска
 
-Приложение v0.3.0 имеет подпись ad-hoc, но ещё не подписано Apple Developer ID и не прошло нотаризацию Apple. Поэтому Gatekeeper показывает **“Caspian” Not Opened** (приложение не открыто) и сообщает, что Apple не смогла проверить отсутствие вредоносного кода. Это не сбой приложения. Обходите это предупреждение, только если файл скачан с официальной страницы релизов Caspian.
+Приложение v0.3.1 имеет подпись ad-hoc, но ещё не подписано Apple Developer ID и не прошло нотаризацию Apple. Поэтому Gatekeeper показывает **“Caspian” Not Opened** (приложение не открыто) и сообщает, что Apple не смогла проверить отсутствие вредоносного кода. Это не сбой приложения. Обходите это предупреждение, только если файл скачан с официальной страницы релизов Caspian.
 
 1. Откройте [последний релиз Caspian](https://github.com/Iman/caspian/releases/latest) и разверните **Assets**.
 2. Скачайте DMG для процессора вашего Mac и откройте его.
@@ -295,7 +306,7 @@ macOS запоминает приложение как исключение, п�
 
 Чтобы установить конкретный релиз, замените тег в этом примере:
 
-    sudo env CASPIAN_VERSION=v0.3.0 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
+    sudo env CASPIAN_VERSION=v0.3.1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
 
 <a id="forgotten-panel-password"></a>
 ### Если вы забыли пароль панели
@@ -353,4 +364,4 @@ sudo /usr/local/bin/caspian reset-password
 
 Руководства Caspian: [настройка и поддерживаемые протоколы](https://github.com/Iman/caspian/wiki/Home.ru) · [подмена SNI для обхода DPI: настройка и ограничения](https://github.com/Iman/caspian/wiki/SNI-Spoofing.ru).
 
-<!-- English-source-sha256: 66cf888903eb7cfb6fa5eb189f4e061d1f2a7ede47d04eaa6130df064bf23e3b -->
+<!-- English-source-sha256: 80a355b500e1e51d6fa69c8ef3ebd617c142a0165b53436b8f3abf7f349172ab -->

@@ -42,11 +42,11 @@ CPU 和内存：Caspian 尚未测定最低内存、处理器核心数和主频�
 
 大多数 Intel 和 AMD 计算机使用 x64 安装程序：
 
-- `CaspianSetup-0.3.0-windows-x64.exe`
+- `CaspianSetup-0.3.1-windows-x64.exe`
 
 采用 Snapdragon 或其他 ARM 处理器的 Windows 计算机使用 ARM64 安装程序：
 
-- `CaspianSetup-0.3.0-windows-arm64.exe`
+- `CaspianSetup-0.3.1-windows-arm64.exe`
 
 如果您不知道计算机的类型，请打开 **设置**（Settings）。选择 **系统**（System），再选择 **关于**（About）。查看 **系统类型**（System type）一行。
 
@@ -76,6 +76,17 @@ CPU 和内存：Caspian 尚未测定最低内存、处理器核心数和主频�
 在安装程序获得代码签名证书之前，Windows 可能显示 **未知发布者**（Unknown publisher）警告。继续之前，请确认该文件来自 Caspian 官方发布页面。
 
 ![Windows 上的 Caspian Control](https://github.com/Iman/caspian/blob/main/docs/images/caspian-control-windows.png)
+
+<a id="silent-installation-for-administrators"></a>
+#### 管理员静默安装
+
+以管理员身份在安装程序所在的文件夹中运行此命令。ARM64 计算机请使用 ARM64 版本的文件名。
+
+```powershell
+.\CaspianSetup-0.3.1-windows-x64.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
+```
+
+安装程序不会提出任何问题。全新安装时会生成一个任何人都看不到的面板密码，首次打开 Caspian Control 时它会提示生成新密码。也可以以管理员身份运行 `caspian reset-password` 生成密码。保留已保存设置的更新也会保留面板密码。退出代码 20 表示服务未能设置成功。
 
 <a id="the-two-caspian-windows"></a>
 #### 两个 Caspian 窗口
@@ -212,15 +223,15 @@ macOS 磁盘映像包含原生应用 **Caspian Control** 和 Caspian 引擎。�
 <a id="choose-the-correct-download-1"></a>
 #### 选择正确的下载文件
 
-- Intel 芯片的 Mac 使用 `Caspian-v0.3.0-macos-amd64.dmg`。
-- Apple 芯片（M1 或更新型号）的 Mac 使用 `Caspian-v0.3.0-macos-arm64.dmg`。
+- Intel 芯片的 Mac 使用 `Caspian-v0.3.1-macos-amd64.dmg`。
+- Apple 芯片（M1 或更新型号）的 Mac 使用 `Caspian-v0.3.1-macos-arm64.dmg`。
 
 如果您不知道 Mac 使用 Intel 处理器还是 Apple 芯片，请打开 **Apple 菜单 → 关于本机**（About This Mac）。
 
 <a id="install-and-approve-the-first-opening"></a>
 #### 安装并批准首次打开
 
-v0.3.0 应用带有 ad-hoc 签名，但尚未使用 Apple Developer ID 签名，也未经 Apple 公证。因此 Gatekeeper 会显示 **“Caspian” Not Opened**（未打开“Caspian”），并提示 Apple 无法验证它不含恶意软件。这不是应用崩溃。只有当文件是从 Caspian 官方发布页面下载时，才可以忽略此警告继续打开。
+v0.3.1 应用带有 ad-hoc 签名，但尚未使用 Apple Developer ID 签名，也未经 Apple 公证。因此 Gatekeeper 会显示 **“Caspian” Not Opened**（未打开“Caspian”），并提示 Apple 无法验证它不含恶意软件。这不是应用崩溃。只有当文件是从 Caspian 官方发布页面下载时，才可以忽略此警告继续打开。
 
 1. 打开[最新的 Caspian 版本](https://github.com/Iman/caspian/releases/latest)，展开 **Assets**。
 2. 下载与 Mac 处理器对应的 DMG 文件，然后打开它。
@@ -295,7 +306,7 @@ Mac 登录密码、Caspian 面板密码和 Wi-Fi 密码是三个不同的密码�
 
 要安装指定版本，请替换下面示例中的标签：
 
-    sudo env CASPIAN_VERSION=v0.3.0 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
+    sudo env CASPIAN_VERSION=v0.3.1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
 
 <a id="forgotten-panel-password"></a>
 ### 忘记面板密码
@@ -354,4 +365,4 @@ SNI 欺骗致谢：[patterniha/SNI-Spoofing](https://github.com/patterniha/SNI-S
 Caspian 指南：[安装设置与支持的协议](https://github.com/Iman/caspian/wiki/Home.zh) · [用 SNI 欺骗绕过 DPI：设置与限制](https://github.com/Iman/caspian/wiki/SNI-Spoofing.zh)。
 
 
-<!-- English-source-sha256: 66cf888903eb7cfb6fa5eb189f4e061d1f2a7ede47d04eaa6130df064bf23e3b -->
+<!-- English-source-sha256: 80a355b500e1e51d6fa69c8ef3ebd617c142a0165b53436b8f3abf7f349172ab -->

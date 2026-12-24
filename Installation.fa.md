@@ -50,11 +50,11 @@
 
 بیشتر کامپیوترهای Intel و AMD از نصب‌کننده x64 استفاده می‌کنند:
 
-- `CaspianSetup-0.3.0-windows-x64.exe`
+- `CaspianSetup-0.3.1-windows-x64.exe`
 
 کامپیوترهای Windows با پردازنده Snapdragon یا پردازنده ARM دیگر از نصب‌کننده ARM64 استفاده می‌کنند:
 
-- `CaspianSetup-0.3.0-windows-arm64.exe`
+- `CaspianSetup-0.3.1-windows-arm64.exe`
 
 اگر نوع کامپیوتر خود را نمی‌دانید، **Settings** را باز کنید. **System** و سپس **About** را انتخاب کنید.
 خط **System type** را بخوانید.
@@ -87,6 +87,21 @@
 پیش از ادامه، مطمئن شوید فایل را از صفحه رسمی نسخه‌های کاسپین گرفته‌اید.
 
 ![Caspian Control در Windows](https://github.com/Iman/caspian/blob/main/docs/images/caspian-control-windows.png)
+
+<a id="silent-installation-for-administrators"></a>
+#### نصب بی‌صدا برای مدیران سیستم
+
+این دستور را با دسترسی مدیر و در پوشه‌ای که فایل نصب‌کننده در آن است اجرا کنید. در کامپیوتر ARM64 از نام فایل ARM64 استفاده کنید.
+
+<div dir="ltr" align="left">
+
+```powershell
+.\CaspianSetup-0.3.1-windows-x64.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
+```
+
+</div>
+
+برنامه نصب هیچ پرسشی نمی‌کند. در نصب تازه، رمزی برای پنل ساخته می‌شود که کسی آن را نمی‌بیند و Caspian Control در نخستین باز شدن پیشنهاد می‌کند رمز تازه‌ای ساخته شود. با اجرای `caspian reset-password` به عنوان مدیر هم می‌توانید رمز بسازید. به‌روزرسانی‌ای که تنظیمات ذخیره‌شده را نگه می‌دارد، رمز پنل را هم نگه می‌دارد. کد خروج 20 یعنی سرویس‌ها راه‌اندازی نشدند.
 
 <a id="the-two-caspian-windows"></a>
 #### دو پنجره کاسپین
@@ -248,15 +263,15 @@ Homebrew یا برنامه دیگری نیاز ندارید. یک حساب مد�
 <a id="choose-the-correct-download-1"></a>
 #### فایل درست را دانلود کنید
 
-- در Mac با پردازنده Intel از `Caspian-v0.3.0-macos-amd64.dmg` استفاده کنید.
-- در Mac با پردازنده Apple Silicon (از M1 به بعد) از `Caspian-v0.3.0-macos-arm64.dmg` استفاده کنید.
+- در Mac با پردازنده Intel از `Caspian-v0.3.1-macos-amd64.dmg` استفاده کنید.
+- در Mac با پردازنده Apple Silicon (از M1 به بعد) از `Caspian-v0.3.1-macos-arm64.dmg` استفاده کنید.
 
 اگر نمی‌دانید Mac شما Intel است یا Apple silicon، **Apple menu → About This Mac** را باز کنید.
 
 <a id="install-and-approve-the-first-opening"></a>
 #### نصب و اجازه دادن به نخستین اجرا
 
-برنامه نسخه v0.3.0 امضای موقت (ad-hoc) دارد، اما هنوز با شناسه توسعه‌دهنده Apple امضا نشده و Apple
+برنامه نسخه v0.3.1 امضای موقت (ad-hoc) دارد، اما هنوز با شناسه توسعه‌دهنده Apple امضا نشده و Apple
 آن را تأیید (notarize) نکرده است. به همین دلیل Gatekeeper پیام **“Caspian” Not Opened** نشان می‌دهد
 و می‌گوید Apple نتوانسته بررسی کند که برنامه بدافزار نیست. این پیام به معنی خراب شدن برنامه نیست.
 فقط وقتی از این هشدار بگذرید که فایل را از صفحه رسمی نسخه‌های کاسپین دانلود کرده باشید.
@@ -378,7 +393,7 @@ ARMv6 منتشر کند و آن دستگاه‌ها در نخستین اجرا �
 
 <div dir="ltr" align="left">
 
-    sudo env CASPIAN_VERSION=v0.3.0 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
+    sudo env CASPIAN_VERSION=v0.3.1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Iman/caspian/main/install.sh)"
 
 </div>
 
@@ -473,4 +488,4 @@ sudo /usr/local/bin/caspian reset-password
 </div>
 
 
-<!-- English-source-sha256: 66cf888903eb7cfb6fa5eb189f4e061d1f2a7ede47d04eaa6130df064bf23e3b -->
+<!-- English-source-sha256: 80a355b500e1e51d6fa69c8ef3ebd617c142a0165b53436b8f3abf7f349172ab -->
